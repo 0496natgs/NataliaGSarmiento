@@ -44,6 +44,20 @@ function Icon({ name }: { name: string }) {
           <path d="M13.8 6.6l3.1 3.1M4.5 19.5h15" />
         </svg>
       )
+    case "linktree":
+      // Linktree's mark: an asterisk with a stem.
+      return (
+        <svg
+          {...common}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2.8v7M6 5.2l6 4.6 6-4.6M3.8 9.8h16.4M6 14.6l6-4.8 6 4.8M12 9.8v11.4" />
+        </svg>
+      )
     default:
       // envelope
       return (
@@ -62,9 +76,8 @@ function Icon({ name }: { name: string }) {
 }
 
 /**
- * The foot of every page of the site. The writing site (ink) shows the writing accounts (Substack,
- * Materia prima's Instagram, Colectivo Tlacuiloque); the consulting site (indigo) shows LinkedIn and
- * Instagram. Both have an envelope for the Contact page, the AI usage page and a link across to the
+ * The foot of every page of the site. The writing site (ink) shows your Instagram, Substack,
+ * Colectivo Tlacuiloque and Linktree; the consulting site (indigo) shows LinkedIn and Instagram. Both have an envelope for the Contact page, the AI usage page and a link across to the
  * other site. The accounts are listed in SOCIAL in sectionsConfig.ts.
  *
  * It is a div with role="contentinfo" rather than a <footer>, because the theme styles every
