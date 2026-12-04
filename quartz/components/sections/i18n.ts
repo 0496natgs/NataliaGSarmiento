@@ -82,7 +82,7 @@ export const UI = {
     aboutFacts: "At a glance",
     linkedin: "LinkedIn",
     consultingTag: "Digital transformation · Behavioral science · Service design",
-    writerTag: "Writing & visual notes",
+    writerTag: "Writing, translation & visual notes",
     spaceToConsulting: "My work in digital transformation and behavioral design",
     spaceToWriter: "My writing and visual notes",
     expertise: "Areas of expertise",
@@ -180,7 +180,7 @@ export const UI = {
     aboutFacts: "De un vistazo",
     linkedin: "LinkedIn",
     consultingTag: "Transformación digital · Ciencia conductual · Diseño de servicios",
-    writerTag: "Escritura y notas visuales",
+    writerTag: "Escritura, traducción y notas visuales",
     spaceToConsulting: "Mi trabajo en transformación digital y diseño conductual",
     spaceToWriter: "Mi escritura y notas visuales",
     expertise: "Áreas de experiencia",
@@ -224,6 +224,7 @@ export const t = (lang: Lang) => UI[lang]
 // Category labels. Pages keep the English category in their frontmatter; this only changes what is shown.
 const CATEGORY_ES: Record<string, string> = {
   Poems: "Poemas",
+  Poetry: "Poesía",
   Fiction: "Ficción",
   Nonfiction: "No ficción",
   Flash: "Flash",

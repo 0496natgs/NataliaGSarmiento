@@ -27,24 +27,23 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/natalia-garcia-sarmient
 export const TLACUILOQUE_URL = "https://tlacuiloque.com/"
 export const INSTAGRAM_URL = "https://www.instagram.com/natgsarmiento/"
 export const INSTAGRAM_WRITING_URL = "https://www.instagram.com/soymateria.prima/"
+export const LINKTREE_URL = "https://linktr.ee/sarmiento.nat"
 
 /**
- * The icons in the footer. The writing site shows the writing accounts, the consulting site the
- * professional ones; both end with an envelope that opens the Contact page. `icon` is one of
- * linkedin, instagram, substack, pen (see SiteFooter.tsx).
+ * The icons in the footer, in this order. The writing site starts with your personal Instagram,
+ * then Substack, Colectivo Tlacuiloque and Linktree; the consulting site shows LinkedIn and
+ * Instagram. Both end with an envelope that opens the Contact page. `icon` is one of linkedin,
+ * instagram, substack, pen, linktree (see SiteFooter.tsx).
  */
 export const SOCIAL: Record<
   "writer" | "consulting",
   { icon: string; label: string; label_es?: string; url: string }[]
 > = {
   writer: [
+    { icon: "instagram", label: "Instagram", url: INSTAGRAM_URL },
     { icon: "substack", label: "Substack", url: SUBSTACK_URL },
-    {
-      icon: "instagram",
-      label: "Instagram: Materia prima",
-      url: INSTAGRAM_WRITING_URL,
-    },
     { icon: "pen", label: "Colectivo Tlacuiloque", url: TLACUILOQUE_URL },
+    { icon: "linktree", label: "Linktree", url: LINKTREE_URL },
   ],
   consulting: [
     { icon: "linkedin", label: "LinkedIn", url: LINKEDIN_URL },
