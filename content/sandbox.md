@@ -14,3 +14,5 @@ unlisted: true
 ```
 
 **To publish it:** delete those two lines. The page then appears in its section on the live site.
+
+**René Rivas: new portfolio (preview).** A full site for René, built here before it moves to his own domain: [nataliagsarmiento.com/static/renerivas/](/static/renerivas/index.html). It is not in the menu and search engines are told to ignore it. Its files, and a guide to moving it, are in `quartz/static/renerivas/` (see the README there).
