@@ -11,10 +11,15 @@
             "id": "e5bf59027ee1e83f",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "content/about.md",
+                "mode": "source",
+                "source": false,
+                "propertiesDisplay": null
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "about"
             }
           }
         ]
@@ -184,13 +189,14 @@
   },
   "active": "e5bf59027ee1e83f",
   "lastOpenFiles": [
+    "content/writing/index.md",
+    "content/writing/sample-poem-one.md",
+    "content/getting-started.md",
     "content/writing/sample-story-two.md",
     "content/writing/sample-story-one.md",
     "content/writing/sample-poem-two.md",
-    "content/writing/sample-poem-one.md",
     "content/writing/sample-essay-two.md",
     "content/writing/sample-essay-one.md",
-    "content/writing/index.md",
     "content/writing",
     "content/demo-days.md",
     "content/superboosting-ideas.md",
@@ -203,7 +209,6 @@
     "content/work/index.md",
     "content/work",
     "content/index.md",
-    "content/getting-started.md",
     "content/visual-notes/index.md",
     "content/visual-notes/ses-2017.md",
     "content/visual-notes/gbas-summit.md",
