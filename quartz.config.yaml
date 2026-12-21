@@ -61,6 +61,8 @@ plugins:
   - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
     options:
+      # Version 2 wraps every block in Obsidian's div.el-*; the site's styles expect plain blocks.
+      blockWrappers: false
       comments: true
       highlight: true
       wikilinks: true

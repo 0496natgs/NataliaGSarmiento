@@ -671,8 +671,23 @@ body[data-slug^="es/visual-notes/"] {
 
 // Images inside articles sit in the same crop-mark frame.
 article figure,
-article p > img {
+article p > img,
+article p > .image-embed > img {
   box-shadow: none;
+}
+
+// The Markdown plugin (version 2) adds Obsidian's reading-view markup. The image wrapper takes no
+// room of its own, so an image lays out as if it sat straight in its paragraph; the heading fold
+// arrows and the extra list-bullet spans stay hidden, since headings here do not fold and lists
+// keep their own markers.
+.image-embed {
+  display: contents;
+}
+
+.heading-collapse-indicator,
+.list-bullet,
+section.footnotes > hr {
+  display: none;
 }
 
 /* ---------- consulting space: indigo accent, LinkedIn-style profile ---------- */
@@ -1227,7 +1242,7 @@ body[data-slug$="consulting/projects/index"] .s-work-media.has-cover {
 // Photos on a visual-notes event page: one note per row, large enough to read.
 body[data-slug^="visual-notes/"],
 body[data-slug^="es/visual-notes/"] {
-  article p:has(> img) {
+  article p:has(> img, > .image-embed) {
     display: grid;
     gap: 1.6rem;
 

@@ -107,7 +107,7 @@ a {
       }
     }
 
-    &:has(> img) {
+    &:has(> img, > .image-embed) {
       background-color: transparent;
       border-radius: 0;
       padding: 0;
@@ -603,7 +603,8 @@ img {
   content-visibility: auto;
 }
 
-p > img + em {
+p > img + em,
+p > .image-embed + em {
   display: block;
   transform: translateY(-1rem);
 }
