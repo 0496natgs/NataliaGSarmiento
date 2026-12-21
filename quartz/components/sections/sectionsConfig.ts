@@ -384,6 +384,26 @@ export const SECTIONS: SectionDef[] = [
       marquee: ["escrito por una persona", "sin IA para escribir"],
     },
   },
+  // How the site works (content/documentation.md): not in the menu or search; linked from /sandbox.
+  {
+    slug: "documentation",
+    kind: "page",
+    space: "writer",
+    numeral: "",
+    card: false,
+    inNav: false,
+    title: "Documentation",
+    blurb: "How this site is built and how to add to it",
+    art: 0,
+    grid: "tiles",
+    tabs: false,
+    marquee: ["documentation"],
+    es: {
+      title: "Documentación",
+      blurb: "Cómo está hecho este sitio y cómo agregarle cosas",
+      marquee: ["documentación"],
+    },
+  },
   // Templates and placeholders, hidden from the live site (pages with `sandbox: true`). Not in the
   // menu; open it at /sandbox.
   {

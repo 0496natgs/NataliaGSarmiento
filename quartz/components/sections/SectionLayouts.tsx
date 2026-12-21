@@ -150,7 +150,7 @@ export function renderSection(props: PageFrameProps) {
   }
 
   // Spanish pages are not in the graph (they are unlisted so each page shows once), so no graph there.
-  const showGraph = langOf(slug) === "en"
+  const showGraph = langOf(slug) === "en" && section.slug !== "documentation"
 
   if (isPageSection(slug)) {
     const byName = (name: string) => left.find((c) => c.name === name)
