@@ -53,6 +53,8 @@ plugins:
   - source: "@quartz-community/syntax-highlighting"
     enabled: true
     options:
+      # Version 2 defaults to Obsidian's colours (opal); keep the GitHub themes below.
+      engine: shiki
       theme:
         light: github-light
         dark: github-dark
