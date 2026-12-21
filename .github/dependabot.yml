@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Preact 11 breaks the Quartz plugins' rendering (the text of the pages disappears). Stay on
+      # Preact 10 until the plugins move to 11; delete these lines then.
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
     groups:
       # Separated so a risky third-party major cannot block ecosystem updates.
       quartz-ecosystem:
