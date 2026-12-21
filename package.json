@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "@floating-ui/dom": "^1.7.4",
+    "@floating-ui/dom": "^1.8.1",
     "@myriaddreamin/rehype-typst": "^0.7.0",
     "@napi-rs/simple-git": "1.2.0",
     "@quartz-community/alias-redirects": "^1.0.7",
