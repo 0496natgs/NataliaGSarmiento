@@ -20,6 +20,12 @@ import substackConfig from "../../../substack.config.json"
 // Writing grid (scripts/sync-substack.mjs). Until it is set, links point to substack.com.
 export const SUBSTACK_URL: string = substackConfig.url || "https://substack.com"
 
+// Your Substack chat (the Chats space), built from the publication's subdomain in SUBSTACK_URL.
+const SUBSTACK_SUBDOMAIN = /^https?:\/\/([^./]+)\.substack\.com/.exec(SUBSTACK_URL)?.[1]
+export const SUBSTACK_CHAT_URL: string = SUBSTACK_SUBDOMAIN
+  ? `https://open.substack.com/pub/${SUBSTACK_SUBDOMAIN}/chat`
+  : "https://substack.com/chat"
+
 /** The address on the Contact page. It is encoded in the HTML so scrapers do not collect it. */
 export const CONTACT_EMAIL = "sarmiento.natns@gmail.com"
 
@@ -94,7 +100,7 @@ export const PALETTE = [
   { name: "Charcoal", color: "#5f5a52", light: false },
 ]
 
-/** Your Substack publications, shown on the landing page and linked to their own pages. */
+/** Your Substack publications and chat, shown on the landing page and linked to their own pages. */
 export const SUBSTACK_PUBLICATIONS = [
   {
     name: "Materia prima",
@@ -120,7 +126,30 @@ export const SUBSTACK_PUBLICATIONS = [
     color: PALETTE[2].color,
     light: PALETTE[2].light,
   },
-]
+  {
+    // Not a newsletter: the chat on Substack. `url` replaces the publication address and `kind`
+    // changes the small label above the name.
+    kind: "chat",
+    name: "Substack Chat",
+    name_es: "Chat en Substack",
+    blurb: "Talk with me and other readers: notes, questions and work in progress.",
+    blurb_es: "Conversa conmigo y con otros lectores: notas, preguntas y trabajo en proceso.",
+    path: "",
+    url: SUBSTACK_CHAT_URL,
+    color: PALETTE[0].color,
+    light: PALETTE[0].light,
+  },
+] as {
+  name: string
+  name_es?: string
+  kind?: "chat"
+  blurb: string
+  blurb_es: string
+  path: string
+  url?: string
+  color: string
+  light: string
+}[]
 
 /**
  * The strip of images that drifts past on the home page: a mix of your work, photographs and visual

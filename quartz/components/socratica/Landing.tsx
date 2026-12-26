@@ -16,7 +16,7 @@ import { LOGO } from "../sections/gallery"
 /**
  * The writing site's home (W5): your line, the newest piece large, then one row per genre
  * (Flash, Poetry, Essays, Fiction, Visual notes) with up to three pieces each and an "All …" link
- * that opens the section filtered to that genre; then the three newsletters and the map. Genres come from GENRES in sectionsConfig.ts.
+ * that opens the section filtered to that genre; then the three newsletters, the Substack chat and the map. Genres come from GENRES in sectionsConfig.ts.
  */
 export function Landing({
   componentData,
@@ -162,16 +162,16 @@ export function Landing({
         {SUBSTACK_PUBLICATIONS.map((p) => (
           <a
             class="w5-news-item"
-            href={`${SUBSTACK_URL.replace(/\/+$/, "")}${p.path}`}
+            href={p.url ?? `${SUBSTACK_URL.replace(/\/+$/, "")}${p.path}`}
             target="_blank"
             rel="noopener noreferrer"
             data-router-ignore
           >
             <span class="w5-news-kicker">
-              {tt.newsletter}
+              {p.kind === "chat" ? tt.chat : tt.newsletter}
               <span class="ext" aria-hidden="true" />
             </span>
-            <span class="w5-news-name">{p.name}</span>
+            <span class="w5-news-name">{lang === "es" && p.name_es ? p.name_es : p.name}</span>
             <span class="w5-news-blurb">{lang === "es" ? p.blurb_es : p.blurb}</span>
           </a>
         ))}

@@ -32,12 +32,11 @@ steps:
     lead: En esta fase hago pruebas con usuarios.
     text: "Con lo que me dicen, regreso e itero la solución hasta que tus usuarios estén satisfechos. Cuando tenemos el producto final, escribo la documentación técnica. También me aseguro de que todo tu equipo pueda usar el producto digital, y doy capacitación si hace falta."
     tools: [Pruebas con usuarios, Iteración, Documentación técnica, Capacitación]
-method_note: "Mi proceso para productos digitales busca cambiar el comportamiento de las personas con principios de psicología y salud pública. Puede aumentar las tasas de uso y de adherencia entre 20 y 137%."
+method_note: "Mi proceso para productos digitales busca cambiar el comportamiento de las personas con principios de psicología y salud pública. Puede aumentar las tasas de uso y de adherencia entre 20 y 90%, según el caso."
 organizations:
-  eyebrow: En Valvoline Global Operations
   title: Cambio conductual en organizaciones
   text:
-    - "En Valvoline Global trabajo con programas multifuncionales que apoyan el despliegue y la adopción de soluciones de Salesforce en mercados globales. Colaboro con líderes de negocio, equipos de ventas, servicio al cliente, cadena de suministro y tecnología para diseñar experiencias escalables que impulsan la excelencia operativa y un cambio conductual duradero."
+    - "Trabajo con programas multifuncionales que apoyan el despliegue y la adopción de soluciones de Salesforce en mercados globales. Colaboro con líderes de negocio, equipos de ventas, servicio al cliente, cadena de suministro y tecnología para diseñar experiencias escalables que impulsan la excelencia operativa y un cambio conductual duradero."
     - "Desde programas piloto y despliegues globales hasta capacitación, UAT, preparación del soporte y hypercare, ayudo a los equipos a ganar confianza y capacidad a lo largo de todo el camino de la transformación."
   levels:
     - name: Organización
