@@ -26,12 +26,11 @@ steps:
     lead: In this phase I conduct user testing.
     text: "Based on the feedback I go back and iterate on the solution until your users are satisfied. Once we have a final product I create technical documentation. I also make sure that everyone in your team can use the digital product. I provide training if it is necessary."
     tools: [User testing, Iteration, Technical documentation, Training]
-method_note: "My process for digital products aims to change the behavior of people using psychology and public health principles. It can increase usage and adherence rates between 20–137%."
+method_note: "My process for digital products aims to change the behavior of people using psychology and public health principles. It can increase usage and adherence rates by 20–90%, depending on the case."
 organizations:
-  eyebrow: At Valvoline Global Operations
   title: Behavior change in organizations
   text:
-    - "At Valvoline Global, I work with cross-functional programs that support the deployment and adoption of Salesforce solutions across global markets. I partner with business leaders, sales teams, customer service, supply chain, and technology stakeholders to design scalable experiences that drive operational excellence and lasting behavioral change."
+    - "I work with cross-functional programs that support the deployment and adoption of Salesforce solutions across global markets. I partner with business leaders, sales teams, customer service, supply chain, and technology stakeholders to design scalable experiences that drive operational excellence and lasting behavioral change."
     - "From pilot programs and global deployments to training, UAT, support readiness, and hypercare, I help teams build confidence and capability throughout the transformation journey."
   # Behavior sits inside the person, the team and the organization (drawn as nested brackets).
   levels:
