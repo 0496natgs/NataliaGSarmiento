@@ -1,3 +1,13 @@
+# nataliagsarmiento.com
+
+The source of [nataliagsarmiento.com](https://nataliagsarmiento.com). How to edit it is explained in
+[`content/documentation.md`](content/documentation.md).
+
+The writing, photographs, visual notes and design are © Natalia G. Sarmiento, **all rights reserved**;
+see [`LICENSE.md`](LICENSE.md). The site is built with Quartz, whose own introduction follows.
+
+---
+
 # Quartz v5
 
 > “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming

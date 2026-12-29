@@ -236,6 +236,10 @@ npx quartz build --serve
 
 The site opens at `http://localhost:8080` and rebuilds each time you save a file.
 
+## What pages are allowed to load
+
+For safety, pages only load files from this site, plus the visit counter (Plausible), the two files that draw the graph, and videos from Behance, YouTube and Vimeo. Pictures can come from any secure address. **If something you embed from another service does not appear**, add its address to the `FRAMES` list in `scripts/security.mjs`; the Actions tab shows a warning with the page and the address. The fonts are in `quartz/static/fonts/` and are listed in `quartz/styles/fonts.scss`.
+
 ## When something goes wrong
 
 - **The Actions tab shows a red cross:** open the run and read the last lines of the build step. The usual cause is the front matter: a colon in an unquoted title, a tab instead of spaces, or a missing `---`.

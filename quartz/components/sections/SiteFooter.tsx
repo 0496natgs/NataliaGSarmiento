@@ -140,7 +140,7 @@ export function SiteFooter({ slug }: { slug?: string }) {
           </a>
         </p>
         <p class="site-foot-copy">
-          © {year} {SITE.name}
+          © {year} {SITE.name}. {tt.allRights}
         </p>
       </div>
     </div>

@@ -15,8 +15,7 @@ import { MARQUEE_PHRASES } from "../socratica/siteContent"
 // Fonts. Writing site (F2): Cormorant Garamond for titles and the logo, EB Garamond for reading and
 // the menu, Jost for labels and dates (sentence case). Consulting site (F3): Spectral Light for titles,
 // Hanken Grotesk for text and UI. Spectral is loaded at 300 only, so every title there is light.
-const SITE_FONTS =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@300;400;500;600&family=Jost:wght@400;500&family=Spectral:ital,wght@0,300;1,300&display=swap"
+// The files are served from quartz/static/fonts and listed in quartz/styles/fonts.scss.
 
 const slug = (props: { componentData: { fileData: { slug?: string } } }) =>
   props.componentData.fileData.slug
@@ -46,7 +45,6 @@ export const SocraticaFrame: PageFrame = {
           __html: `try{if(sessionStorage.getItem("explorerScrollTop")===null)sessionStorage.setItem("explorerScrollTop","0")}catch(e){}`,
         }}
       />
-      {isSitePage(slug(props)) && <link rel="stylesheet" href={SITE_FONTS} />}
       {isSitePage(slug(props)) && <SectionNav {...props.componentData} />}
     </>
   ),

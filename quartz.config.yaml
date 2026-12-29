@@ -13,7 +13,7 @@ configuration:
     - templates
     - .obsidian
   theme:
-    fontOrigin: googleFonts
+    fontOrigin: local # served from quartz/static/fonts (quartz/styles/fonts.scss), not from Google
     cdnCaching: true
     typography:
       header: Cormorant Garamond
@@ -96,8 +96,10 @@ plugins:
   - source: "@quartz-community/description"
     enabled: true
     order: 70
+  # Off because no page uses math formulas, and it loads files from another site on every page.
+  # To write formulas, set it to true and allow its files in scripts/security.mjs.
   - source: "@quartz-community/latex"
-    enabled: true
+    enabled: false
     options:
       renderEngine: katex
     order: 80
@@ -117,8 +119,8 @@ plugins:
     enabled: true
     options:
       useThemeFonts: false
-      fontOrigin: googleFonts
-      # The site's own fonts are loaded in SocraticaFrame.tsx (SITE_FONTS); these are the fallbacks.
+      fontOrigin: local
+      # The font files are listed in quartz/styles/fonts.scss; these are the fallbacks.
       header:
         name: Cormorant Garamond
         weights: [400]
