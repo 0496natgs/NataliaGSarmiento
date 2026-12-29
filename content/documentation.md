@@ -236,6 +236,16 @@ npx quartz build --serve
 
 The site opens at `http://localhost:8080` and rebuilds each time you save a file.
 
+## Publishing from your computer (optional)
+
+If you edit the files in Obsidian, publish them from the site's folder with:
+
+```bash
+npx quartz sync
+```
+
+It saves your changes, brings in what was edited on github.com, combines both and publishes. **If the same part of a page was edited in both places**, it stops, publishes nothing and names the page: both versions stay safe, and the message explains how to combine them.
+
 ## What pages are allowed to load
 
 For safety, pages only load files from this site, plus the visit counter (Plausible), the two files that draw the graph, and videos from Behance, YouTube and Vimeo. Pictures can come from any secure address. **If something you embed from another service does not appear**, add its address to the `FRAMES` list in `scripts/security.mjs`; the Actions tab shows a warning with the page and the address. The fonts are in `quartz/static/fonts/` and are listed in `quartz/styles/fonts.scss`.

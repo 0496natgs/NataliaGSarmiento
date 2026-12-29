@@ -17,12 +17,15 @@ import { Mutex } from "async-mutex"
 import { CreateArgv } from "./args.js"
 import { globby } from "globby"
 import {
+  clashingFiles,
   exitIfCancel,
   escapePath,
   gitPull,
+  gitQuiet,
   popContentFolder,
   stashContentFolder,
   symlinkOrCopy,
+  unresolvedFiles,
 } from "./helpers.js"
 import {
   handlePluginRestore,
@@ -724,18 +727,43 @@ export async function handleRestore(argv) {
   await popContentFolder(contentFolder)
 }
 
+/** Ends a sync that could not finish, saying why. Nothing has been sent to GitHub at that point. */
+function stopSync(...lines) {
+  console.log(styleText("red", "\nNothing was published."))
+  for (const line of lines) console.log(line)
+  process.exitCode = 1
+}
+
 /**
  * Handles `npx quartz sync`
+ *
+ * This site is also edited on github.com, so sync works differently from the original Quartz one:
+ * it saves this computer's changes, combines them with GitHub's and only then publishes. It never
+ * puts old copies of the pages back and never forces the push, so it cannot erase an online edit.
+ * (If `content` is a link to another folder, that folder is still taken as the good copy.)
  * @param {*} argv arguments for `sync`
  */
 export async function handleSync(argv) {
   const contentFolder = resolveContentPath(argv.directory)
   console.log(`\n${styleText(["bgGreen", "black"], ` Quartz v${version} `)}\n`)
-  console.log("Backing up your content")
+
+  const unresolved = unresolvedFiles()
+  if (unresolved.length > 0) {
+    stopSync(
+      "These files were edited in two places and are still waiting for you to combine them:",
+      ...unresolved.map((file) => `  - ${file}`),
+      "Keep the text you want, delete the lines that start with <<<<<<<, ======= and >>>>>>>, and run",
+      "`npx quartz sync` again. To go back to how your page was before, run `git merge --abort`.",
+    )
+    return
+  }
+
+  const contentStat = await fs.promises.lstat(contentFolder)
+  const isLinked = contentStat.isSymbolicLink()
 
   if (argv.commit) {
-    const contentStat = await fs.promises.lstat(contentFolder)
-    if (contentStat.isSymbolicLink()) {
+    console.log("Saving your changes")
+    if (isLinked) {
       const linkTarg = await fs.promises.readlink(contentFolder)
       console.log(styleText("yellow", "Detected symlink, trying to dereference before committing"))
 
@@ -754,44 +782,71 @@ export async function handleSync(argv) {
       timeStyle: "short",
     })
     const commitMessage = argv.message ?? `Quartz sync: ${currentTimestamp}`
-    spawnSync("git", ["add", "."], { stdio: "inherit" })
-    spawnSync("git", ["commit", "-m", commitMessage], { stdio: "inherit" })
+    const added = spawnSync("git", ["add", "."], { stdio: "inherit" }).status === 0
+    const combining = gitQuiet("rev-parse", "-q", "--verify", "MERGE_HEAD").ok
+    const nothingNew = added && !combining && gitQuiet("diff", "--cached", "--quiet").ok
+    const saved =
+      nothingNew ||
+      (added &&
+        spawnSync("git", ["commit", "-m", commitMessage], { stdio: "inherit" }).status === 0)
 
-    if (contentStat.isSymbolicLink()) {
+    if (isLinked) {
       // put symlink back
       await popContentFolder(contentFolder)
     }
-  }
 
-  await stashContentFolder(contentFolder)
-
-  if (argv.pull) {
-    console.log(
-      "Pulling updates from your repository. You may need to resolve some `git` conflicts if you've made changes to components or plugins.",
-    )
-    try {
-      gitPull(ORIGIN_NAME, QUARTZ_SOURCE_BRANCH)
-    } catch {
-      console.log(
-        styleText("red", "An error occurred while pulling updates from your repository.") +
-          "\nCheck your network connection and git credentials.",
-      )
-      await popContentFolder(contentFolder)
+    if (nothingNew) console.log("No new changes on this computer")
+    if (!saved) {
+      stopSync("Git could not save your changes; the reason is above. Your files are untouched.")
       return
     }
   }
 
-  await popContentFolder(contentFolder)
+  if (argv.pull) {
+    console.log("Getting the changes made on GitHub")
+    // The pages stay in place, so git can combine both versions. Only a linked folder has to be
+    // moved out of the way.
+    if (isLinked) await stashContentFolder(contentFolder)
+    let pulled = false
+    let clashes = []
+    try {
+      gitPull(ORIGIN_NAME, QUARTZ_SOURCE_BRANCH, { autostash: isLinked })
+      pulled = true
+    } catch {
+      clashes = clashingFiles()
+      if (clashes.length > 0) gitQuiet("merge", "--abort")
+    }
+    if (isLinked) await popContentFolder(contentFolder)
+
+    if (clashes.length > 0) {
+      stopSync(
+        "The same part of these files was edited here and on GitHub:",
+        ...clashes.map((file) => `  - ${file}`),
+        "Both versions are safe: yours on this computer, the other one on GitHub.",
+        "To combine them, run `git pull --no-rebase`, open each file, keep the text you want, delete the",
+        "lines that start with <<<<<<<, ======= and >>>>>>>, and run `npx quartz sync` again.",
+      )
+      return
+    }
+    if (!pulled) {
+      stopSync(
+        "The changes from GitHub could not be downloaded; the reason is above.",
+        "Check your connection and that you are signed in. Your changes are safe on this computer.",
+      )
+      return
+    }
+  }
+
   if (argv.push) {
-    console.log("Pushing your changes")
+    console.log("Publishing your changes")
     const currentBranch = execSync("git rev-parse --abbrev-ref HEAD").toString().trim()
-    const res = spawnSync("git", ["push", "-uf", ORIGIN_NAME, currentBranch], {
+    const res = spawnSync("git", ["push", "-u", ORIGIN_NAME, currentBranch], {
       stdio: "inherit",
     })
     if (res.status !== 0) {
-      console.log(
-        styleText("red", `An error occurred while pushing to remote ${ORIGIN_NAME}.`) +
-          "\nCheck that you have push access to the remote repository.",
+      stopSync(
+        "GitHub did not accept the changes; the reason is above. They are safe on this computer.",
+        "If it says `rejected`, GitHub has newer changes: run `npx quartz sync`, without `--no-pull`.",
       )
       return
     }
