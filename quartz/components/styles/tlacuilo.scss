@@ -1,0 +1,716 @@
+// The Tlacuiloque block on the writing home (TlacuiloqueBlock.tsx): the scribe of tlacuiloque.com and
+// the moving signs around it, copied from that site (0496natgs/Tlacuiloque, tlacuiloque.scss) and kept
+// inside .tl-block so its colours and names stay out of the rest of this site.
+
+.tl-block {
+  --papel: #ffffff;
+  --tinta: #1a1712;
+  --terracota: #bf5349;
+  --ocre: #d9a441;
+  --jade: #49a69c;
+  --curva: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  .icono {
+    --acento: var(--ocre);
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    overflow: visible;
+    .ic-a {
+      fill: var(--acento);
+    }
+    .ic-l {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ic-s {
+      fill: currentColor;
+    }
+  }
+
+  // El corro: el escriba en medio y doce signos alrededor.
+  .corro-marco {
+    position: relative;
+  }
+  .corro {
+    display: grid;
+    grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+    width: var(--lado);
+    aspect-ratio: 1;
+    & > span {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .icono {
+      width: 58%;
+      height: auto;
+    }
+    .loseta-terracota {
+      background: var(--terracota);
+    }
+    .loseta-ocre {
+      background: var(--ocre);
+      .icono {
+        --acento: var(--papel);
+      }
+    }
+    .loseta-tinta {
+      background: var(--tinta);
+      color: var(--papel);
+      .icono {
+        --acento: var(--terracota);
+      }
+    }
+    .loseta-jade {
+      background: var(--jade);
+      .icono {
+        --acento: var(--papel);
+      }
+    }
+  }
+  .corro-escriba {
+    position: relative;
+    grid-area: 2 / 2 / span 2 / span 2;
+    display: grid;
+    place-items: center;
+    .escriba {
+      width: 76%;
+      overflow: visible;
+    }
+  }
+  .pausar {
+    position: absolute;
+    right: calc(100% + 0.75rem);
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid transparent;
+    .icono {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+    .ic-l {
+      stroke-width: 6;
+    }
+    &:hover {
+      border-color: var(--tinta);
+    }
+    &[aria-pressed="false"] .icono:nth-of-type(2),
+    &[aria-pressed="true"] .icono:nth-of-type(1) {
+      display: none;
+    }
+  }
+  // ── El escriba ───────────────────────────────────────────────────────────────────────────────
+  // Se arma pieza por pieza y después escribe: `esc-hombro`, `esc-codo` y `esc-mano` se calculan en
+  // EscribaMinimo.tsx. Un ciclo son diez tiempos de 1.1 s, y cada glifo ocupa uno.
+
+  .escriba {
+    --llega: 1.5s;
+    --vuelta: 11s;
+    .e-terracota {
+      fill: var(--terracota);
+    }
+    .e-ocre {
+      fill: var(--ocre);
+    }
+    .e-jade {
+      fill: var(--jade);
+    }
+    .e-tinta {
+      fill: var(--tinta);
+    }
+    .e-tubo,
+    .e-corte,
+    .e-glifo,
+    .e-ojo,
+    .e-pluma {
+      fill: none;
+      stroke-width: 54;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .e-piel {
+      stroke: var(--ocre);
+    }
+    .e-mano-2 {
+      stroke-width: 50;
+    }
+    .e-manga {
+      stroke: var(--terracota);
+    }
+    .e-manga-2 {
+      stroke: #a0423a;
+    }
+    .e-corte {
+      stroke: var(--papel);
+      stroke-width: 65;
+      stroke-linecap: butt;
+    }
+    .e-glifo {
+      stroke: var(--tinta);
+      stroke-width: 9;
+    }
+    .e-glifo-claro {
+      stroke: var(--papel);
+    }
+    .e-ojo {
+      stroke: var(--tinta);
+      stroke-width: 7;
+    }
+    .e-orejera {
+      fill: var(--jade);
+      stroke: var(--papel);
+      stroke-width: 7;
+    }
+    .e-pluma {
+      stroke-width: 28;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+    }
+    .e-p1 {
+      stroke: var(--tinta);
+      transform-origin: 406px 110px;
+    }
+    .e-p2 {
+      stroke: var(--ocre);
+      transform-origin: 470px 110px;
+    }
+    .e-p3 {
+      stroke: var(--jade);
+      transform-origin: 524px 110px;
+    }
+    .e-p4 {
+      stroke: var(--terracota);
+      stroke-width: 32;
+      transform-origin: 560px 126px;
+    }
+    .e-hombro {
+      transform-origin: 520px 335px;
+    }
+    .e-codo {
+      transform-origin: 392px 440px;
+    }
+    .e-mano {
+      transform-origin: 258px 358px;
+    }
+    .e-cabeza {
+      transform-origin: 500px 290px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes trazar {
+      from {
+        stroke-dashoffset: 1.05;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes esc-pieza {
+      0% {
+        opacity: 0;
+        transform: translateY(46px);
+      }
+      18% {
+        opacity: 1;
+      }
+    }
+    @keyframes esc-pluma {
+      from {
+        transform: scale(0);
+      }
+    }
+    @keyframes esc-brisa {
+      50% {
+        transform: rotate(3.5deg);
+      }
+    }
+    @keyframes esc-cabeza {
+      50% {
+        transform: rotate(-2.2deg) translateY(1.5px);
+      }
+    }
+    @keyframes esc-glifo {
+      0% {
+        stroke-dashoffset: 1.05;
+        opacity: 1;
+      }
+      7%,
+      82% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      90%,
+      99.99% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+      100% {
+        stroke-dashoffset: 1.05;
+        opacity: 0;
+      }
+    }
+    .escriba {
+      .e-pieza {
+        animation: esc-pieza 0.7s calc(var(--n) * 0.11s) cubic-bezier(0.3, 1.35, 0.5, 1) both;
+      }
+      .e-pluma {
+        animation:
+          esc-pluma 0.5s calc(0.85s + var(--n) * 0.09s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards,
+          esc-brisa 5.5s calc(1.8s + var(--n) * 0.35s) ease-in-out infinite;
+      }
+      .e-cabeza {
+        animation: esc-cabeza 5.5s 1.8s ease-in-out infinite;
+      }
+      .e-hombro {
+        animation: esc-hombro var(--vuelta) var(--llega) ease-in-out infinite both;
+      }
+      .e-codo {
+        animation: esc-codo var(--vuelta) var(--llega) ease-in-out infinite both;
+      }
+      .e-mano {
+        animation: esc-mano var(--vuelta) var(--llega) ease-in-out infinite both;
+      }
+      .e-glifo {
+        stroke-dasharray: 1 2;
+        animation: esc-glifo var(--vuelta) calc(var(--llega) + var(--i) * 1.1s) linear infinite both;
+      }
+    }
+  }
+
+  // ── Iconos que se mueven ─────────────────────────────────────────────────────────────────────
+  // Cada signo hace lo suyo: la oreja recibe ondas, el pincel escribe, el códice se pliega. `--i` los
+  // desfasa. Se detienen con el botón de pausa, al salir de la pantalla y con «reducir movimiento».
+
+  @media (prefers-reduced-motion: no-preference) {
+    .corro > span {
+      animation: llegar 0.5s calc(var(--i) * 0.06s) var(--curva) both;
+    }
+    @keyframes llegar {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+    }
+    .vivo [class*="mv-"] {
+      --ciclo: 5.2s;
+      animation: var(--ciclo) calc(var(--i, 0) * -1.37s) ease-in-out infinite both;
+    }
+    .vivo {
+      .mv-trazo,
+      .mv-renglon {
+        stroke-dasharray: 1 2;
+        animation-name: mv-trazo;
+      }
+      .mv-renglon {
+        animation-name: mv-renglon;
+      }
+      .mv-onda1,
+      .mv-onda2 {
+        animation-name: mv-onda;
+        --ciclo: 2.6s;
+      }
+      .mv-onda2 {
+        animation-delay: calc(0.25s + var(--i, 0) * -1.37s);
+      }
+      .mv-pincel {
+        animation-name: mv-pincel;
+      }
+      .mv-asentir {
+        animation-name: mv-asentir;
+        --ciclo: 2.6s;
+      }
+      .mv-punto1,
+      .mv-punto2,
+      .mv-punto3 {
+        animation-name: mv-punto;
+        --ciclo: 2.6s;
+      }
+      .mv-punto2 {
+        animation-delay: calc(0.22s + var(--i, 0) * -1.37s);
+      }
+      .mv-punto3 {
+        animation-delay: calc(0.44s + var(--i, 0) * -1.37s);
+      }
+      .mv-lapiz {
+        transform-origin: 12px 52px;
+        animation-name: mv-lapiz;
+      }
+      .mv-giro {
+        transform-origin: 32px 32px;
+        animation-name: mv-giro;
+        --ciclo: 7s;
+      }
+      .mv-camino {
+        animation-name: mv-camino;
+      }
+      .mv-fuelle {
+        transform-origin: 32px 32px;
+        animation-name: mv-fuelle;
+      }
+      .mv-mirar {
+        animation-name: mv-mirar;
+      }
+      .mv-rayos {
+        transform-origin: 32px 36px;
+        animation-name: mv-rayos;
+        --ciclo: 2.6s;
+      }
+      .mv-paso1,
+      .mv-paso2 {
+        animation-name: mv-paso;
+        --ciclo: 3.4s;
+      }
+      .mv-paso2 {
+        animation-delay: calc(-1.7s + var(--i, 0) * -1.37s);
+      }
+      .mv-puerta {
+        animation-name: mv-puerta;
+      }
+    }
+    &.quieto .vivo *,
+    .vivo.fuera [class*="mv-"],
+    .vivo.fuera .escriba * {
+      animation-play-state: paused !important;
+    }
+  }
+  @keyframes mv-trazo {
+    0%,
+    8% {
+      stroke-dashoffset: 1.05;
+      opacity: 1;
+    }
+    45%,
+    88% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    96% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    97%,
+    100% {
+      stroke-dashoffset: 1.05;
+      opacity: 0;
+    }
+  }
+  @keyframes mv-renglon {
+    0%,
+    12% {
+      stroke-dashoffset: 1.05;
+    }
+    62%,
+    90% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -1.05;
+    }
+  }
+  @keyframes mv-pincel {
+    0%,
+    12% {
+      transform: translate(-6px, 0);
+    }
+    24% {
+      transform: translate(2px, -2px);
+    }
+    36% {
+      transform: translate(10px, 0);
+    }
+    48% {
+      transform: translate(20px, -2px);
+    }
+    62% {
+      transform: translate(29px, 0);
+    }
+    80%,
+    100% {
+      transform: translate(-6px, -6px);
+    }
+  }
+  @keyframes mv-onda {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translateX(5px);
+    }
+    35%,
+    60% {
+      opacity: 1;
+      transform: none;
+    }
+    85% {
+      opacity: 0;
+      transform: translateX(-4px);
+    }
+  }
+  @keyframes mv-asentir {
+    0%,
+    50%,
+    100% {
+      transform: none;
+    }
+    25% {
+      transform: translateY(2.5px);
+    }
+  }
+  @keyframes mv-punto {
+    0%,
+    45%,
+    100% {
+      transform: none;
+    }
+    20% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes mv-lapiz {
+    0%,
+    8% {
+      transform: none;
+    }
+    18% {
+      transform: translate(3.2px, 1px) rotate(-8deg);
+    }
+    28% {
+      transform: translate(6.8px, 0) rotate(5deg);
+    }
+    38% {
+      transform: translate(10.4px, 1px) rotate(-8deg);
+    }
+    45%,
+    60% {
+      transform: translate(12.8px, 0) rotate(4deg);
+    }
+    84%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes mv-giro {
+    0%,
+    8% {
+      transform: none;
+    }
+    22%,
+    33% {
+      transform: rotate(90deg);
+    }
+    47%,
+    58% {
+      transform: rotate(180deg);
+    }
+    72%,
+    83% {
+      transform: rotate(270deg);
+    }
+    97%,
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes mv-camino {
+    0%,
+    10% {
+      transform: translate(-20px, 16px);
+    }
+    22% {
+      transform: translate(-6px, 13px);
+    }
+    40%,
+    52% {
+      transform: none;
+    }
+    70% {
+      transform: translate(6px, -13px);
+    }
+    82%,
+    100% {
+      transform: translate(20px, -16px);
+    }
+  }
+  @keyframes mv-fuelle {
+    0%,
+    15%,
+    60%,
+    100% {
+      transform: none;
+    }
+    35%,
+    42% {
+      transform: scaleX(0.38);
+    }
+  }
+  @keyframes mv-mirar {
+    0%,
+    15%,
+    85%,
+    100% {
+      transform: none;
+    }
+    28%,
+    42% {
+      transform: translateX(-11px);
+    }
+    58%,
+    72% {
+      transform: translateX(11px);
+    }
+  }
+  @keyframes mv-rayos {
+    0%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+    50% {
+      opacity: 0.2;
+      transform: scale(0.9);
+    }
+  }
+  @keyframes mv-paso {
+    0% {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+    12%,
+    70% {
+      opacity: 1;
+      transform: none;
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes mv-puerta {
+    0%,
+    15%,
+    85%,
+    100% {
+      transform: none;
+    }
+    40%,
+    60% {
+      transform: translateX(-11px);
+    }
+  }
+}
+
+// ── The block's own layout, in this site's type ─────────────────────────────────────────────
+.tl-block {
+  --lado: clamp(17rem, 34vw, 30rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lado);
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  margin: clamp(3.5rem, 7vw, 5rem) 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--dark);
+
+  .tl-kicker {
+    margin: 0;
+    font-family: var(--ui-font);
+    font-size: 13px;
+    color: var(--gray);
+  }
+  .tl-title {
+    margin: 0.3rem 0 0.9rem;
+    font-family: var(--title-font);
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .tl-lead {
+    max-width: 34rem;
+    margin: 0;
+    font-family: var(--text-font);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--darkgray);
+  }
+  .tl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.6rem 0 0;
+  }
+  .tl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    padding: 0.55em 1.2em;
+    border: 2px solid var(--tinta);
+    background: var(--tinta);
+    color: var(--papel);
+    font-family: var(--ui-font);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+    &.is-line {
+      background: transparent;
+      color: var(--tinta);
+    }
+    &:hover {
+      background: var(--terracota);
+      border-color: var(--terracota);
+      color: var(--papel);
+    }
+  }
+  .corro {
+    text-decoration: none;
+    color: var(--tinta);
+    transition: transform 0.35s var(--curva);
+    &:hover {
+      transform: rotate(-1deg) scale(1.01);
+    }
+  }
+  .pausar {
+    cursor: pointer;
+    background: transparent;
+    color: var(--tinta);
+    padding: 0;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media all and (max-width: 860px) {
+  .tl-block {
+    --lado: min(100%, 26rem);
+    grid-template-columns: minmax(0, 1fr);
+    .corro-marco {
+      justify-self: center;
+      width: var(--lado);
+    }
+    .corro {
+      width: 100%;
+    }
+    .pausar {
+      right: auto;
+      left: 0;
+      bottom: auto;
+      top: calc(100% + 0.5rem);
+    }
+  }
+}

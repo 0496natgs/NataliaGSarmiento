@@ -5,6 +5,8 @@ import { cardForSlug } from "../socratica/Cards"
 import landingStyle from "../styles/landing.scss"
 import sectionsStyle from "../styles/sections.scss"
 import siteStyle from "../styles/site.scss"
+import materiaStyle from "../styles/materia.scss"
+import tlacuiloStyle from "../styles/tlacuilo.scss"
 import { SectionNav } from "../sections/SectionNav"
 import { renderSection } from "../sections/SectionLayouts"
 import { SITE_MARQUEE, isSectionSlug, sectionOfSlug, textOf } from "../sections/sectionsConfig"
@@ -33,7 +35,7 @@ const isSitePage = (slugValue?: string) =>
  */
 export const SocraticaFrame: PageFrame = {
   name: "socratica",
-  css: landingStyle + sectionsStyle + siteStyle,
+  css: landingStyle + sectionsStyle + siteStyle + materiaStyle + tlacuiloStyle,
   prelude: (props) => (
     <>
       {/*

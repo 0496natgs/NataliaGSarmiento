@@ -11,9 +11,7 @@ The same goes for the art: my visual notes, illustrations, photographs and desig
 
 ## Where AI was used
 
-The website itself. I built this site with the help of an AI coding assistant (Claude, by Anthropic), which wrote the code, the layout and the structure of the pages. It also helped draft the interface text of the site (menus, buttons, labels), the short descriptions on some project pages, and the Spanish version of that text.
-
-That is the plumbing around the work, not the work.
+The website itself. I did all the design of this site, and I used Claude (by Anthropic) to help me write the code and deploy it.
 
 ## Questions
 

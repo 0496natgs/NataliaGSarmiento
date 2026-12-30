@@ -1,5 +1,5 @@
 import { QuartzComponentProps } from "../types"
-import { CATEGORY_ORDER, sectionOfSlug } from "./sectionsConfig"
+import { CATEGORY_ORDER, HIDDEN_GENRES, sectionOfSlug } from "./sectionsConfig"
 import { Lang, baseSlug, intlLocale, langOf, urlFor } from "./i18n"
 import { galleryFiles } from "./gallery"
 
@@ -95,6 +95,7 @@ const isPiece = (f: FileData) => {
 /**
  * Every page under a section folder except its index, newest first. Pass a slug to limit to one
  * section. In Spanish, pieces without a Spanish page fall back to the English page.
+ * Pieces of a genre in HIDDEN_GENRES are left out too (essays, until the first is out).
  * Sandbox pages are left out; pass `sandbox: true` to get only them instead (for /sandbox, and for
  * the lists and arrows on a sandbox page itself).
  */
@@ -118,48 +119,52 @@ export function getPieces(
       ? langOf(f.slug) === "es" || !translated.has(baseSlug(f.slug))
       : langOf(f.slug) === "en",
   )
-  return chosen
-    .map((f) => {
-      const fm = f.frontmatter ?? ({} as NonNullable<FileData["frontmatter"]>)
-      const def = sectionOfSlug(f.slug)!
-      const external = fm.external ? String(fm.external) : undefined
-      const gallery = fm.gallery ? galleryFiles(String(fm.gallery)).images : []
-      return {
-        slug: f.slug as string,
-        section: def.slug,
-        title: fm.title ?? f.slug!,
-        date: toDate(f),
-        category: String(fm.category ?? def.title),
-        form: fm.form === "poem" ? ("poem" as const) : ("prose" as const),
-        badge: fm.badge ? String(fm.badge) : undefined,
-        cover: fm.cover
-          ? String(fm.cover)
-          : fm.photo !== undefined
-            ? photoCover(fm.photo)
-            : gallery[0],
-        description: fm.description ? String(fm.description) : undefined,
-        tags: Array.isArray(fm.tags) ? fm.tags.map(String) : [],
-        external,
-        year: fm.year ? String(fm.year) : undefined,
-        period: fm.period ? String(fm.period) : undefined,
-        role: fm.role ? String(fm.role) : undefined,
-        solution: fm.solution ? String(fm.solution) : undefined,
-        publication: fm.publication ? String(fm.publication) : undefined,
-        issue: fm.issue ? String(fm.issue) : undefined,
-        order: typeof fm.order === "number" ? fm.order : undefined,
-        genre: genreOf(fm.genre, def.slug, fm.form, String(fm.category ?? "")),
-        images: Array.isArray(fm.images) ? fm.images.map(String) : gallery,
-        href: external ?? urlFor(baseSlug(f.slug), langOf(f.slug)),
-        untranslated: lang === "es" && !external && langOf(f.slug) === "en",
-      }
-    })
-    .sort((a, b) => {
-      if (a.order !== undefined || b.order !== undefined) {
-        const diff = (a.order ?? 1e9) - (b.order ?? 1e9)
-        if (diff !== 0) return diff
-      }
-      return (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0)
-    })
+  return (
+    chosen
+      .map((f) => {
+        const fm = f.frontmatter ?? ({} as NonNullable<FileData["frontmatter"]>)
+        const def = sectionOfSlug(f.slug)!
+        const external = fm.external ? String(fm.external) : undefined
+        const gallery = fm.gallery ? galleryFiles(String(fm.gallery)).images : []
+        return {
+          slug: f.slug as string,
+          section: def.slug,
+          title: fm.title ?? f.slug!,
+          date: toDate(f),
+          category: String(fm.category ?? def.title),
+          form: fm.form === "poem" ? ("poem" as const) : ("prose" as const),
+          badge: fm.badge ? String(fm.badge) : undefined,
+          cover: fm.cover
+            ? String(fm.cover)
+            : fm.photo !== undefined
+              ? photoCover(fm.photo)
+              : gallery[0],
+          description: fm.description ? String(fm.description) : undefined,
+          tags: Array.isArray(fm.tags) ? fm.tags.map(String) : [],
+          external,
+          year: fm.year ? String(fm.year) : undefined,
+          period: fm.period ? String(fm.period) : undefined,
+          role: fm.role ? String(fm.role) : undefined,
+          solution: fm.solution ? String(fm.solution) : undefined,
+          publication: fm.publication ? String(fm.publication) : undefined,
+          issue: fm.issue ? String(fm.issue) : undefined,
+          order: typeof fm.order === "number" ? fm.order : undefined,
+          genre: genreOf(fm.genre, def.slug, fm.form, String(fm.category ?? "")),
+          images: Array.isArray(fm.images) ? fm.images.map(String) : gallery,
+          href: external ?? urlFor(baseSlug(f.slug), langOf(f.slug)),
+          untranslated: lang === "es" && !external && langOf(f.slug) === "en",
+        }
+      })
+      // Genres switched off in HIDDEN_GENRES (sectionsConfig.ts) stay out of every list (sandbox aside).
+      .filter((p) => sandbox || !HIDDEN_GENRES.includes(p.genre ?? ""))
+      .sort((a, b) => {
+        if (a.order !== undefined || b.order !== undefined) {
+          const diff = (a.order ?? 1e9) - (b.order ?? 1e9)
+          if (diff !== 0) return diff
+        }
+        return (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0)
+      })
+  )
 }
 
 export function getCategories(pieces: Piece[]): string[] {

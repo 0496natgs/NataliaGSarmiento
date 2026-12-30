@@ -1,0 +1,373 @@
+// Materia Prima on the writing home (MateriaPrima.tsx), in its own identity (Tezontle): Hueso paper,
+// Tinta ink, Óxido for one line only; EB Garamond for the name and text, Old Standard italic for titles.
+// Colours come from MATERIA_PRIMA in sectionsConfig.ts as --mp-paper, --mp-ink and --mp-oxide.
+
+.mp {
+  --mp-gray: #5e5a52;
+  --mp-curve: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --mp-title: "Old Standard TT", "EB Garamond", serif;
+  margin: clamp(3.5rem, 7vw, 5rem) 0;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--mp-paper);
+  color: var(--mp-ink);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mp-kicker {
+    margin: 0;
+    font-family: var(--ui-font);
+    font-size: 13px;
+    color: var(--mp-gray);
+  }
+}
+
+// ── The stone and the name ──────────────────────────────────────────────────────────────────
+.mp-head {
+  display: grid;
+  grid-template-columns: clamp(9rem, 22vw, 15rem) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.75rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.mp-logo {
+  display: block;
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .mp-rock {
+    fill: var(--mp-ink);
+    transform-box: fill-box;
+    transform-origin: 50% 60%;
+  }
+  .mp-pore {
+    fill: var(--mp-paper);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+.mp-name {
+  margin: 0.25rem 0 0.6rem;
+  font-family: "EB Garamond", serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.mp-tagline {
+  max-width: 32rem;
+  margin: 0;
+  font-family: var(--mp-title);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.mp-gloss {
+  margin: 0.35rem 0 0;
+  font-family: "EB Garamond", serif;
+  font-size: 1.05rem;
+  color: var(--mp-gray);
+}
+
+.mp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+}
+
+.mp .mp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0.5em 1.2em;
+  border: 1.5px solid var(--mp-ink);
+  background: var(--mp-ink);
+  color: var(--mp-paper);
+  font-family: var(--ui-font);
+  font-size: 15px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+  &.is-line {
+    background: transparent;
+    color: var(--mp-ink);
+  }
+  &:hover {
+    background: var(--mp-oxide);
+    border-color: var(--mp-oxide);
+    color: var(--mp-paper);
+  }
+}
+
+// ── The sections ────────────────────────────────────────────────────────────────────────────
+.mp-sections-title {
+  margin: clamp(2.25rem, 5vw, 3.25rem) 0 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--mp-ink);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mp-gray);
+}
+
+.mp-sections {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    margin: 0;
+  }
+}
+
+.mp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mp-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 395 / 470;
+  overflow: hidden;
+  img {
+    width: 72%;
+    height: auto;
+    transition: transform 0.5s var(--mp-curve);
+  }
+}
+
+.mp-section-name,
+.mp-chat-name {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-family: var(--mp-title);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  line-height: 1.1;
+  // The one red line: Óxido, drawn under the name on hover.
+  background-image: linear-gradient(var(--mp-oxide), var(--mp-oxide));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.45s var(--mp-curve);
+}
+
+.mp-section-blurb {
+  font-family: "EB Garamond", serif;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--mp-gray);
+}
+
+.mp-section:hover,
+.mp-section:focus-visible {
+  .mp-tile img {
+    transform: translateY(-6px) rotate(-3deg) scale(1.05);
+  }
+  .mp-section-name {
+    background-size: 100% 2px;
+  }
+}
+
+// ── The chat ────────────────────────────────────────────────────────────────────────────────
+.mp-chat {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--mp-ink);
+  &:hover .mp-chat-name,
+  &:focus-visible .mp-chat-name {
+    background-size: 100% 2px;
+  }
+}
+
+.mp-states {
+  display: grid;
+  img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+  }
+  // Without movement the drawing shows the work done: Hecha.
+  .s1,
+  .s2 {
+    opacity: 0;
+  }
+}
+
+.mp-chat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+// ── Movement ────────────────────────────────────────────────────────────────────────────────
+// `mp-wait` is set by the block's script before it comes into view, `is-in` when it does. Without
+// the script, or with "reduce motion", nothing waits and nothing moves.
+@media (prefers-reduced-motion: no-preference) {
+  .mp.mp-wait {
+    .mp-rock {
+      opacity: 0;
+    }
+    .mp-pore {
+      transform: scale(0);
+    }
+    .mp-sections li {
+      opacity: 0;
+    }
+  }
+
+  .mp.is-in {
+    .mp-rock {
+      animation: mp-settle 0.8s var(--mp-curve) both;
+    }
+    .mp-pore {
+      animation: mp-open 0.45s calc(0.45s + var(--i) * 14ms) cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    }
+    .mp-sections li {
+      animation: mp-rise 0.6s calc(0.6s + var(--i) * 0.12s) var(--mp-curve) both;
+    }
+    .mp-state {
+      animation: 2.7s 1.4s linear both;
+    }
+    .s1 {
+      animation-name: mp-state-1;
+    }
+    .s2 {
+      animation-name: mp-state-2;
+    }
+    .s3 {
+      animation-name: mp-state-3;
+    }
+  }
+
+  // Hovering plays them again. Each keeps its first animation in the list, so leaving does not
+  // start that one over; the second one is new on every hover, so the browser plays it from the top.
+  .mp.is-in .mp-logo:hover .mp-pore {
+    animation:
+      mp-open 0.45s calc(0.45s + var(--i) * 14ms) cubic-bezier(0.3, 1.5, 0.5, 1) both,
+      mp-breathe 0.7s calc(var(--i) * 5ms) ease-in-out;
+  }
+  .mp.is-in .mp-chat:hover {
+    .s1 {
+      animation:
+        mp-state-1 2.7s 1.4s linear both,
+        mp-state-1 2.1s linear both;
+    }
+    .s2 {
+      animation:
+        mp-state-2 2.7s 1.4s linear both,
+        mp-state-2 2.1s linear both;
+    }
+    .s3 {
+      animation:
+        mp-state-3 2.7s 1.4s linear both,
+        mp-state-3 2.1s linear both;
+    }
+  }
+
+  @keyframes mp-settle {
+    from {
+      opacity: 0;
+      transform: translateY(14px) rotate(-7deg) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes mp-open {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes mp-breathe {
+    50% {
+      transform: scale(0.55);
+    }
+  }
+  @keyframes mp-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  // Sin hacer, then haciéndose, then hecha, where it stays.
+  @keyframes mp-state-1 {
+    0%,
+    30% {
+      opacity: 1;
+    }
+    36%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes mp-state-2 {
+    0%,
+    30% {
+      opacity: 0;
+    }
+    36%,
+    63% {
+      opacity: 1;
+    }
+    69%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes mp-state-3 {
+    0%,
+    63% {
+      opacity: 0;
+    }
+    69%,
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+@media all and (max-width: 1000px) {
+  .mp-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media all and (max-width: 600px) {
+  .mp-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mp-logo {
+    width: 9rem;
+  }
+  .mp-sections {
+    gap: 1.25rem 1rem;
+  }
+}

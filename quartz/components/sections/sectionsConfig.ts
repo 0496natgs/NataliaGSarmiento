@@ -100,56 +100,70 @@ export const PALETTE = [
   { name: "Charcoal", color: "#5f5a52", light: false },
 ]
 
-/** Your Substack publications and chat, shown on the landing page and linked to their own pages. */
-export const SUBSTACK_PUBLICATIONS = [
-  {
-    name: "Materia prima",
-    blurb: "Essays in Spanish: where the body is matter, of memory, of change, of writing.",
-    blurb_es: "Ensayos: donde el cuerpo es materia, de memoria, de cambio, de escritura.",
-    path: "",
-    color: PALETTE[0].color,
-    light: PALETTE[0].light,
-  },
-  {
-    name: "The Other Tongue",
-    blurb: "Poetry and essays in English, occasional and optional.",
-    blurb_es: "Poesía y ensayos en inglés, ocasionales y opcionales.",
-    path: "/s/the-other-tongue",
-    color: PALETTE[4].color,
-    light: PALETTE[4].light,
-  },
-  {
-    name: "Cuartos Propios",
-    blurb: "How the work gets made: drafts, process, notebook pages.",
-    blurb_es: "Cómo se hace el trabajo: borradores, proceso, páginas de cuaderno.",
-    path: "/s/cuartos-propios",
-    color: PALETTE[2].color,
-    light: PALETTE[2].light,
-  },
-  {
-    // Not a newsletter: the chat on Substack. `url` replaces the publication address and `kind`
-    // changes the small label above the name.
-    kind: "chat",
+/**
+ * Materia Prima, your newsletter on Substack, as it appears on the writing home (MateriaPrima.tsx),
+ * with the identity of December 2026 (Tezontle): the volcanic stone of the logo, its colours and the
+ * drawing of each section. The drawings are in quartz/static/materia-prima/; the logo's pores are in
+ * quartz/components/sections/materia/tezontle.json, so they can open one by one.
+ */
+export const MATERIA_PRIMA = {
+  name: "Materia Prima",
+  // The line under the name on Substack.
+  tagline: "Donde el cuerpo es materia: de memoria, de cambio, de escritura.",
+  tagline_en: "Where the body is matter: of memory, of change, of writing.",
+  instagram: "https://www.instagram.com/soymateria.prima/",
+  // Hueso (paper), Tinta (ink) and Óxido (the one red, for a single line or word).
+  colors: { paper: "#ece8df", ink: "#1b1a18", oxide: "#7c3a2c" },
+  sections: [
+    {
+      slug: "sedimento",
+      name: "Sedimento",
+      ground: "#b8a99c", // Barro
+      blurb: "Books, films and music I love. Sometimes they pass through the body, not always.",
+      blurb_es:
+        "Libros, películas y música que me gustan. A veces pasan por el cuerpo, no siempre.",
+    },
+    {
+      slug: "pliegues",
+      name: "Pliegues",
+      ground: "#b7bcbb", // Humo
+      blurb: "Essays where body, language and memory cross: braided, in triptych or as palimpsest.",
+      blurb_es:
+        "Ensayos donde el cuerpo, el lenguaje y la memoria se cruzan: trenzados, en tríptico o en palimpsesto.",
+    },
+    {
+      slug: "cuartos-propios",
+      name: "Cuartos Propios",
+      ground: "#85877a", // Muro
+      blurb: "How the work gets made: drafts, process, notebook pages and visual notes.",
+      blurb_es:
+        "Cómo se hace el trabajo: borradores, proceso, páginas de cuaderno y notas visuales.",
+    },
+    {
+      slug: "the-other-tongue",
+      name: "The Other Tongue",
+      ground: "#2a2825", // Tinta
+      blurb:
+        "Poetry and essays in English, now and then, in a section you can subscribe to on its own.",
+      blurb_es:
+        "Poesía y ensayo en inglés, de vez en cuando, en una sección a la que te suscribes por separado.",
+    },
+  ],
+  chat: {
     name: "Substack Chat",
     name_es: "Chat en Substack",
     blurb: "Talk with me and other readers: notes, questions and work in progress.",
     blurb_es: "Conversa conmigo y con otros lectores: notas, preguntas y trabajo en proceso.",
-    path: "",
     url: SUBSTACK_CHAT_URL,
-    color: PALETTE[0].color,
-    light: PALETTE[0].light,
   },
-] as {
-  name: string
-  name_es?: string
-  kind?: "chat"
-  blurb: string
-  blurb_es: string
-  path: string
-  url?: string
-  color: string
-  light: string
-}[]
+}
+
+/**
+ * Genres kept off the site for now. Essays are hidden until the first one is out on Substack (the
+ * relaunch of Materia Prima): to bring them back, empty this list (`[]`). Their Writing tab, their row
+ * on the home page and the essays themselves all come back with it.
+ */
+export const HIDDEN_GENRES: string[] = ["essays"]
 
 /**
  * The strip of images that drifts past on the home page: a mix of your work, photographs and visual
@@ -327,12 +341,15 @@ export const SECTIONS: SectionDef[] = [
       marquee: ["fotografía", "video", "cine", "imagen en movimiento", "mirar de cerca"],
     },
   },
+  // Out of the menu: the visual notes now live at Tlacuiloque, which the menu and the home page link
+  // to instead. The pages are still here, at /visual-notes. To bring it back, delete the inNav line.
   {
     slug: "visual-notes",
     kind: "collection",
     space: "writer",
     numeral: "III",
     card: true,
+    inNav: false,
     title: "Visual Notes",
     blurb: "Live notes from conferences, one card per event",
     art: 3,
@@ -593,9 +610,11 @@ export const CATEGORY_ORDER = [
   "Nonfiction",
   "Fiction",
   "Poems",
-  "Materia prima",
-  "The Other Tongue",
+  "Materia Prima",
+  "Sedimento",
+  "Pliegues",
   "Cuartos Propios",
+  "The Other Tongue",
 ]
 
 /** The section a page belongs to (the most specific match). Spanish pages (es/...) belong to the same section as English. */

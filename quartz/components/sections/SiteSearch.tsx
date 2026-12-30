@@ -32,6 +32,11 @@ document.addEventListener("nav",close)}`
 // The email address is stored encoded in the page and only put together when the button is used.
 const MAIL_JS = `if(!window.__mail){window.__mail=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mail]");if(!a)return;e.preventDefault();window.location.href="mailto:"+atob(a.getAttribute("data-mail"))})}`
 
+// The contact form (content/contact.md) writes the message for you: it opens WhatsApp, or the email
+// program, with the name and message filled in. Nothing is sent to or kept by this site. The number
+// and the address are stored encoded, like the email above.
+const CONTACT_JS = `if(!window.__cf){window.__cf=1;document.addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form.contact-form"))return;e.preventDefault();var g=function(n){var x=f.elements.namedItem(n);return x?x.value.trim():""};var name=g("name"),msg=g("message");var text=[msg,name?"— "+name:""].filter(Boolean).join("\\n\\n");var by=e.submitter&&e.submitter.getAttribute("data-cf-send");if(by==="wa"){window.open("https://wa.me/"+atob(f.getAttribute("data-cf-wa"))+(text?"?text="+encodeURIComponent(text):""),"_blank","noopener");return}window.location.href="mailto:"+atob(f.getAttribute("data-cf-mail"))+"?subject="+encodeURIComponent(f.getAttribute("data-cf-subject")||"")+(text?"&body="+encodeURIComponent(text):"")})}`
+
 /** The search button for the menu and its overlay (opens with the button, Ctrl/Cmd+K or "/"). */
 export function SiteSearch({ lang }: { lang: Lang }) {
   const tt = t(lang)
@@ -50,6 +55,7 @@ export function SiteSearch({ lang }: { lang: Lang }) {
         <span>{tt.search}</span>
       </button>
       <script dangerouslySetInnerHTML={{ __html: MAIL_JS }} />
+      <script dangerouslySetInnerHTML={{ __html: CONTACT_JS }} />
       <div id="ss" class="ss" hidden data-empty={tt.searchEmpty}>
         <script dangerouslySetInnerHTML={{ __html: SEARCH_JS }} />
         <div class="ss-box" role="dialog" aria-label={tt.search}>
