@@ -1813,6 +1813,59 @@ article a:hover,
   margin: 1.6rem 0;
 }
 
+// The message form: name and message, then WhatsApp or email (the script is in SiteSearch.tsx).
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 36rem;
+  margin: 1.8rem 0 0.5rem;
+
+  .cf-field {
+    display: grid;
+    gap: 0.35rem;
+    span {
+      font-family: var(--ui-font);
+      font-size: 14px;
+      color: var(--darkgray);
+    }
+  }
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--dark);
+    border-radius: 0;
+    background: var(--light);
+    color: var(--dark);
+    font-family: var(--text-font);
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--dark);
+    outline-offset: 2px;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.4rem 0 0;
+  }
+  button.cp-btn {
+    cursor: pointer;
+    line-height: inherit;
+    &:not(.is-solid):not(:hover) {
+      background: transparent;
+    }
+  }
+}
+
 // ---------- the menu's search ----------
 .nav-search {
   display: inline-flex;

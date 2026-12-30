@@ -23,16 +23,19 @@ const MAX_POSTS = 60
 // Substack section) and the text of its badge. Posts outside any section are the main newsletter.
 // Edit the labels to match your publications.
 const SECTION_LABELS = {
-  "the-other-tongue": "The Other Tongue",
+  sedimento: "Sedimento",
+  pliegues: "Pliegues",
   "cuartos-propios": "Cuartos Propios",
+  "the-other-tongue": "The Other Tongue",
 }
-const MAIN_LABEL = "Materia prima"
+const MAIN_LABEL = "Materia Prima"
 
 // The genre each Substack section's posts get by default (flash, poetry, essays, fiction; see GENRES
 // in quartz/components/sections/sectionsConfig.ts). A post with no genre still shows on the Writing
-// page and in "More writing" on the home page. Materia prima is "essays in Spanish".
+// page and in "More writing" on the home page. Pliegues holds the essays.
 const SECTION_GENRES = {
   "": "essays",
+  pliegues: "essays",
 }
 
 // Lines you add by hand to a synced post (for example `genre: poetry`) are kept the next time the

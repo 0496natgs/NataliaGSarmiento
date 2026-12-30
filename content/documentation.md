@@ -72,7 +72,7 @@ Put a value in quotes when it contains a colon (`title: "Cultura de Paz: brandin
 | `date`                             | `YYYY-MM-DD`. Orders the lists (newest first) and feeds the year filter.                                                                                   |
 | `year`, `period`                   | For work without an exact date: `year: 2023`, and `period: "2020–2021"` to show a range.                                                                   |
 | `description`                      | The line under the title in lists and in link previews.                                                                                                    |
-| `category`                         | The piece's category in its section: the Categories filter and the label on its card (Nonfiction, Fiction, Poems, Poetry, Materia prima…).                 |
+| `category`                         | The piece's category in its section: the Categories filter and the label on its card (Nonfiction, Fiction, Poems, Poetry, Materia Prima…).                 |
 | `genre`                            | `flash`, `poetry`, `essays` or `fiction`: the rows on the home page and the Genres filter. Left out, it is guessed from the category or from `form: poem`. |
 | `tags`                             | Small labels: the Tags filter and the `/tags/…` pages. `writing`, `work`, `consulting`, `visual-notes` and `photo-video` are not shown as filters.         |
 | `cover`                            | The image on the card and the page: `cover: /static/photos/rene-rivas/rene-rivas-dji-0063.jpg`.                                                            |
@@ -150,6 +150,14 @@ Your Substack posts come in by themselves. Every time the site is published, it 
 
 - **Genre:** add a `genre:` line to a synced file by hand (for example `genre: poetry`). It is kept the next time posts are synced. Posts from the main newsletter are essays unless you say otherwise.
 - **If new posts don't appear:** Substack sometimes refuses GitHub's servers. Then the site keeps the posts it already had. Running `node scripts/sync-substack.mjs` on your computer and committing the new files brings them in.
+
+### Essays are hidden for now
+
+Essays are switched off until the first one is out on Substack with the relaunch of Materia Prima. To bring them back, open `quartz/components/sections/sectionsConfig.ts`, find `HIDDEN_GENRES` and change `["essays"]` to `[]`. Their row on the home page, their tab on the Writing page and the essays themselves all come back.
+
+### Materia Prima on the home page
+
+The Materia Prima block (its logo, its four sections and the chat) is set in `MATERIA_PRIMA` in `quartz/components/sections/sectionsConfig.ts`: names, colours and the short text of each section. The drawings are in `quartz/static/materia-prima/`.
 
 ## Adding visual notes
 

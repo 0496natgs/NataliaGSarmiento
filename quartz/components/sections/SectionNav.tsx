@@ -4,6 +4,7 @@ import {
   SECTIONS,
   SITE,
   SUBSTACK_URL,
+  TLACUILOQUE_URL,
   sectionOfSlug,
   spaceOfSlug,
   textOf,
@@ -148,6 +149,18 @@ export function SectionNav({ fileData, allFiles }: QuartzComponentProps) {
             <Roll text={textOf(s, lang).title} />
           </a>
         ))}
+        {/* Tlacuiloque, the collective where the visual notes now live, on its own site. */}
+        {space === "writer" && (
+          <a
+            class="nav-link"
+            href={TLACUILOQUE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-router-ignore
+          >
+            <Roll text="Tlacuiloque ↗" />
+          </a>
+        )}
         {/* The writing site links to the consulting site, as the consulting menu links back ("Writing →"). */}
         {space === "writer" && (
           <a class="nav-link nav-to-space" href={urlFor("consulting", lang)}>
