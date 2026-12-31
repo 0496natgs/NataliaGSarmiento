@@ -157,7 +157,11 @@ Essays are switched off until the first one is out on Substack with the relaunch
 
 ### Materia Prima on the home page
 
-The Materia Prima block (its logo, its four sections and the chat) is set in `MATERIA_PRIMA` in `quartz/components/sections/sectionsConfig.ts`: names, colours and the short text of each section. The drawings are in `quartz/static/materia-prima/`.
+The Materia Prima band (its logo and its four sections, whose drawings move on their own) is set in `MATERIA_PRIMA` in `quartz/components/sections/sectionsConfig.ts`: names, colours and the short text of each section. The drawings are in `quartz/static/materia-prima/`.
+
+### The side menu on the home page
+
+On wide screens the home page has a side menu at the right edge: a short line and a number for each part (Latest, each genre, Materia Prima, Tlacuiloque, Map). The part you are reading gets the longest line and the green dot. It builds itself from the parts on the page, so a new genre row shows up in it without doing anything. The code is in `quartz/components/sections/MarginIndex.tsx`.
 
 ## Adding visual notes
 

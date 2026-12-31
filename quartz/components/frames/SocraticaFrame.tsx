@@ -7,6 +7,7 @@ import sectionsStyle from "../styles/sections.scss"
 import siteStyle from "../styles/site.scss"
 import materiaStyle from "../styles/materia.scss"
 import tlacuiloStyle from "../styles/tlacuilo.scss"
+import marginIndexStyle from "../styles/margin-index.scss"
 import { SectionNav } from "../sections/SectionNav"
 import { renderSection } from "../sections/SectionLayouts"
 import { SITE_MARQUEE, isSectionSlug, sectionOfSlug, textOf } from "../sections/sectionsConfig"
@@ -35,7 +36,7 @@ const isSitePage = (slugValue?: string) =>
  */
 export const SocraticaFrame: PageFrame = {
   name: "socratica",
-  css: landingStyle + sectionsStyle + siteStyle + materiaStyle + tlacuiloStyle,
+  css: landingStyle + sectionsStyle + siteStyle + materiaStyle + tlacuiloStyle + marginIndexStyle,
   prelude: (props) => (
     <>
       {/*

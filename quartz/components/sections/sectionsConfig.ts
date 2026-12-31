@@ -149,13 +149,6 @@ export const MATERIA_PRIMA = {
         "Poesía y ensayo en inglés, de vez en cuando, en una sección a la que te suscribes por separado.",
     },
   ],
-  chat: {
-    name: "Substack Chat",
-    name_es: "Chat en Substack",
-    blurb: "Talk with me and other readers: notes, questions and work in progress.",
-    blurb_es: "Conversa conmigo y con otros lectores: notas, preguntas y trabajo en proceso.",
-    url: SUBSTACK_CHAT_URL,
-  },
 }
 
 /**
