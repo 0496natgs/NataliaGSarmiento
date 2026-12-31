@@ -6,8 +6,12 @@
   --mp-gray: #5e5a52;
   --mp-curve: cubic-bezier(0.22, 0.8, 0.24, 1);
   --mp-title: "Old Standard TT", "EB Garamond", serif;
-  margin: clamp(3.5rem, 7vw, 5rem) 0;
-  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2.25rem);
   background: var(--mp-paper);
   color: var(--mp-ink);
 
@@ -27,8 +31,8 @@
 // ── The stone and the name ──────────────────────────────────────────────────────────────────
 .mp-head {
   display: grid;
-  grid-template-columns: clamp(9rem, 22vw, 15rem) minmax(0, 1fr);
-  gap: 1.5rem clamp(1.75rem, 5vw, 4rem);
+  grid-template-columns: clamp(4.5rem, 8vw, 6.5rem) minmax(0, 1fr);
+  gap: 1rem clamp(1rem, 2.5vw, 1.75rem);
   align-items: center;
 }
 
@@ -53,48 +57,47 @@
 }
 
 .mp-name {
-  margin: 0.25rem 0 0.6rem;
+  margin: 0.15rem 0 0.3rem;
   font-family: "EB Garamond", serif;
   font-weight: 400;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
 .mp-tagline {
-  max-width: 32rem;
   margin: 0;
   font-family: var(--mp-title);
   font-style: italic;
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
-  line-height: 1.4;
+  font-size: 1.05rem;
+  line-height: 1.35;
 }
 
 .mp-gloss {
-  margin: 0.35rem 0 0;
+  margin: 0.15rem 0 0;
   font-family: "EB Garamond", serif;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: var(--mp-gray);
 }
 
 .mp-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.4rem 0 0;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
 }
 
 .mp .mp-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  min-height: 44px;
-  padding: 0.5em 1.2em;
+  min-height: 40px;
+  padding: 0.35em 1em;
   border: 1.5px solid var(--mp-ink);
   background: var(--mp-ink);
   color: var(--mp-paper);
   font-family: var(--ui-font);
-  font-size: 15px;
+  font-size: 14px;
   transition:
     background-color 0.2s,
     border-color 0.2s,
@@ -111,20 +114,44 @@
 }
 
 // ── The sections ────────────────────────────────────────────────────────────────────────────
+.mp-sections-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 0.6rem;
+}
+
 .mp-sections-title {
-  margin: clamp(2.25rem, 5vw, 3.25rem) 0 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--mp-ink);
+  margin: 0;
   font-family: var(--ui-font);
   font-size: 13px;
   font-weight: 400;
   color: var(--mp-gray);
 }
 
+.mp .mp-pause {
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  color: var(--mp-gray);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  &:hover {
+    color: var(--mp-oxide);
+  }
+  &[aria-pressed="true"] {
+    color: var(--mp-ink);
+  }
+}
+
 .mp-sections {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -136,29 +163,26 @@
 .mp-section {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .mp-tile {
   display: grid;
   place-items: center;
-  aspect-ratio: 395 / 470;
+  aspect-ratio: 1;
   overflow: hidden;
   img {
-    width: 72%;
+    width: 66%;
     height: auto;
-    transition: transform 0.5s var(--mp-curve);
   }
 }
 
-.mp-section-name,
-.mp-chat-name {
+.mp-section-name {
   align-self: flex-start;
-  margin-top: 0.35rem;
   font-family: var(--mp-title);
   font-style: italic;
-  font-size: clamp(1.35rem, 2vw, 1.6rem);
-  line-height: 1.1;
+  font-size: 1rem;
+  line-height: 1.15;
   // The one red line: Óxido, drawn under the name on hover.
   background-image: linear-gradient(var(--mp-oxide), var(--mp-oxide));
   background-repeat: no-repeat;
@@ -167,61 +191,17 @@
   transition: background-size 0.45s var(--mp-curve);
 }
 
-.mp-section-blurb {
-  font-family: "EB Garamond", serif;
-  font-size: 1.05rem;
-  line-height: 1.45;
-  color: var(--mp-gray);
-}
-
 .mp-section:hover,
 .mp-section:focus-visible {
-  .mp-tile img {
-    transform: translateY(-6px) rotate(-3deg) scale(1.05);
-  }
   .mp-section-name {
     background-size: 100% 2px;
   }
 }
 
-// ── The chat ────────────────────────────────────────────────────────────────────────────────
-.mp-chat {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: center;
-  margin-top: clamp(2rem, 4vw, 2.75rem);
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--mp-ink);
-  &:hover .mp-chat-name,
-  &:focus-visible .mp-chat-name {
-    background-size: 100% 2px;
-  }
-}
-
-.mp-states {
-  display: grid;
-  img {
-    grid-area: 1 / 1;
-    width: 100%;
-    height: auto;
-  }
-  // Without movement the drawing shows the work done: Hecha.
-  .s1,
-  .s2 {
-    opacity: 0;
-  }
-}
-
-.mp-chat-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
 // ── Movement ────────────────────────────────────────────────────────────────────────────────
-// `mp-wait` is set by the block's script before it comes into view, `is-in` when it does. Without
-// the script, or with "reduce motion", nothing waits and nothing moves.
+// `mp-wait` is set by the band's script before it comes into view, `is-in` when it does. Without
+// the script, or with "reduce motion", nothing waits and nothing moves. The drawings of the
+// sections move on their own, each in its own way, until "Pause" (`is-still`).
 @media (prefers-reduced-motion: no-preference) {
   .mp.mp-wait {
     .mp-rock {
@@ -243,45 +223,47 @@
       animation: mp-open 0.45s calc(0.45s + var(--i) * 14ms) cubic-bezier(0.3, 1.5, 0.5, 1) both;
     }
     .mp-sections li {
-      animation: mp-rise 0.6s calc(0.6s + var(--i) * 0.12s) var(--mp-curve) both;
-    }
-    .mp-state {
-      animation: 2.7s 1.4s linear both;
-    }
-    .s1 {
-      animation-name: mp-state-1;
-    }
-    .s2 {
-      animation-name: mp-state-2;
-    }
-    .s3 {
-      animation-name: mp-state-3;
+      animation: mp-rise 0.6s calc(0.5s + var(--i) * 0.1s) var(--mp-curve) both;
     }
   }
 
-  // Hovering plays them again. Each keeps its first animation in the list, so leaving does not
-  // start that one over; the second one is new on every hover, so the browser plays it from the top.
-  .mp.is-in .mp-logo:hover .mp-pore {
-    animation:
-      mp-open 0.45s calc(0.45s + var(--i) * 14ms) cubic-bezier(0.3, 1.5, 0.5, 1) both,
-      mp-breathe 0.7s calc(var(--i) * 5ms) ease-in-out;
+  // Each drawing has its own movement: Sedimento rocks like a stone settling, Pliegues breathes,
+  // the door of Cuartos Propios opens a little, The Other Tongue floats.
+  .mp-tile img {
+    animation: 5s ease-in-out infinite both;
   }
-  .mp.is-in .mp-chat:hover {
-    .s1 {
-      animation:
-        mp-state-1 2.7s 1.4s linear both,
-        mp-state-1 2.1s linear both;
-    }
-    .s2 {
-      animation:
-        mp-state-2 2.7s 1.4s linear both,
-        mp-state-2 2.1s linear both;
-    }
-    .s3 {
-      animation:
-        mp-state-3 2.7s 1.4s linear both,
-        mp-state-3 2.1s linear both;
-    }
+  .mp-sedimento img {
+    animation-name: mp-rock-sway;
+    transform-origin: 50% 80%;
+  }
+  .mp-pliegues img {
+    animation-name: mp-breath;
+    animation-duration: 4.2s;
+    transform-origin: 50% 100%;
+  }
+  .mp-cuartos-propios img {
+    animation-name: mp-door;
+    animation-duration: 6s;
+    transform-origin: 0% 50%;
+  }
+  .mp-the-other-tongue img {
+    animation-name: mp-float;
+    animation-duration: 4.6s;
+  }
+  .mp li:nth-child(1) img {
+    animation-delay: -0.4s;
+  }
+  .mp li:nth-child(2) img {
+    animation-delay: -1.7s;
+  }
+  .mp li:nth-child(3) img {
+    animation-delay: -3.1s;
+  }
+  .mp li:nth-child(4) img {
+    animation-delay: -2.2s;
+  }
+  .mp.is-still .mp-tile img {
+    animation-play-state: paused;
   }
 
   @keyframes mp-settle {
@@ -302,72 +284,72 @@
       transform: scale(1);
     }
   }
-  @keyframes mp-breathe {
-    50% {
-      transform: scale(0.55);
-    }
-  }
   @keyframes mp-rise {
     from {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(14px);
     }
     to {
       opacity: 1;
       transform: none;
     }
   }
-  // Sin hacer, then haciéndose, then hecha, where it stays.
-  @keyframes mp-state-1 {
+  @keyframes mp-rock-sway {
     0%,
-    30% {
-      opacity: 1;
-    }
-    36%,
     100% {
-      opacity: 0;
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(5deg) translateY(-2px);
     }
   }
-  @keyframes mp-state-2 {
+  @keyframes mp-breath {
     0%,
-    30% {
-      opacity: 0;
-    }
-    36%,
-    63% {
-      opacity: 1;
-    }
-    69%,
     100% {
-      opacity: 0;
+      transform: scale(1, 1);
+    }
+    45% {
+      transform: scale(1.04, 1.07);
     }
   }
-  @keyframes mp-state-3 {
+  @keyframes mp-door {
     0%,
-    63% {
-      opacity: 0;
-    }
-    69%,
     100% {
-      opacity: 1;
+      transform: scaleX(1);
+    }
+    50% {
+      transform: scaleX(0.84) skewY(-4deg);
+    }
+  }
+  @keyframes mp-float {
+    0%,
+    100% {
+      transform: translateY(3px) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-5px) rotate(2deg);
     }
   }
 }
 
 @media all and (max-width: 1000px) {
-  .mp-sections {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .mp {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media all and (max-width: 600px) {
   .mp-head {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
   .mp-logo {
-    width: 9rem;
+    width: 4rem;
   }
   .mp-sections {
-    gap: 1.25rem 1rem;
+    gap: 0.5rem;
+  }
+  .mp-section-name {
+    font-size: 0.85rem;
   }
 }

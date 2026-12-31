@@ -1,0 +1,178 @@
+// The home page's side menu (MarginIndex.tsx): a ruler at the right edge. Lines and numbers, no
+// signs; Cormorant italic for the names, Jost for the numbers, the logo's green dot for "you are here".
+
+.mindex {
+  --mi-curve: cubic-bezier(0.22, 0.8, 0.24, 1);
+  display: none;
+  position: fixed;
+  z-index: 40;
+  right: clamp(0.75rem, 1.4vw, 1.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+
+  @media (min-width: 1200px) and (min-height: 600px) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.9rem;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.32rem 0;
+    background: none;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .mi-num {
+    width: 1.5em;
+    font-family: "Jost", var(--ui-font), sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--gray);
+    transition: color 0.2s;
+  }
+
+  .mi-tick {
+    position: relative;
+    width: 0.9rem;
+    height: 1px;
+    background: var(--dark);
+    opacity: 0.4;
+    transition:
+      width 0.4s var(--mi-curve),
+      opacity 0.2s;
+    &::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c1e401;
+      transform: translateY(-50%) scale(0);
+      transition: transform 0.3s var(--mi-curve);
+    }
+  }
+
+  .mi-name {
+    padding: 0.05rem 0.4rem 0.15rem;
+    background: var(--light);
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--mi-curve);
+  }
+
+  // Pointer or keyboard on the menu: every name shows, faintly; the one under the pointer fully.
+  &:hover .mi-name,
+  &:focus-within .mi-name {
+    opacity: 1;
+    color: var(--gray);
+    transform: none;
+  }
+  a:hover,
+  a:focus-visible {
+    .mi-tick {
+      width: 1.7rem;
+      opacity: 0.85;
+    }
+    .mi-num {
+      color: var(--dark);
+    }
+    .mi-name {
+      color: var(--dark);
+    }
+  }
+  a:focus-visible {
+    outline: none;
+    .mi-name {
+      outline: 2px solid var(--dark);
+      outline-offset: 1px;
+    }
+  }
+
+  // You are here: the longest line, the green dot, a dark number.
+  a[aria-current] {
+    .mi-tick {
+      width: 2.75rem;
+      height: 2px;
+      opacity: 1;
+      &::after {
+        transform: translateY(-50%) scale(1);
+      }
+    }
+    .mi-num {
+      color: var(--dark);
+    }
+  }
+  // With room in the margin, the name of where you are stays beside its line.
+  @media (min-width: 1500px) {
+    a[aria-current] .mi-name {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .mi-top {
+    font-family: "Jost", var(--ui-font), sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--gray);
+    &:hover,
+    &:focus-visible {
+      color: var(--dark);
+    }
+  }
+}
+
+// With the script, it waits until you have scrolled past the opening line, and leaves for the footer.
+.mindex.is-ready {
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+  &:not(.is-shown) {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// Sections reached from the menu stop below the fixed header.
+.w5 [id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mindex,
+  .mindex * {
+    transition: none !important;
+  }
+}

@@ -7,13 +7,15 @@ import { PhotoCredit } from "../sections/PhotoCredit"
 import { LOGO } from "../sections/gallery"
 import { MateriaPrima } from "../sections/materia/MateriaPrima"
 import { TlacuiloqueBlock } from "../sections/tlacuilo/TlacuiloqueBlock"
+import { MarginIndex, Stop } from "../sections/MarginIndex"
 
 /**
  * The writing site's home (W5): your line, the newest piece large, then one row per genre
  * (Flash, Poetry, Essays, Fiction) with up to three pieces each and an "All …" link that opens the
  * section filtered to that genre; then Materia Prima (MateriaPrima.tsx), Tlacuiloque, where the
  * visual notes now live (TlacuiloqueBlock.tsx), and the map. Genres come from GENRES in
- * sectionsConfig.ts; genres in HIDDEN_GENRES (essays, for now) have no row.
+ * sectionsConfig.ts; genres in HIDDEN_GENRES (essays, for now) have no row. On wide screens a side
+ * menu (MarginIndex.tsx) lists these parts and marks the one you are reading.
  */
 export function Landing({
   componentData,
@@ -70,14 +72,24 @@ export function Landing({
     })
   }
 
+  const showMap = !!Graph && lang === "en"
+  const stops: Stop[] = [
+    ...(feature ? [["latest", tt.latest] as Stop] : []),
+    ...genres.map((g) => [`genre-${g.id}`, g.title] as Stop),
+    ["materia-prima", "Materia Prima"],
+    ["tlacuiloque", "Tlacuiloque"],
+    ...(showMap ? [["map", tt.map] as Stop] : []),
+  ]
+
   return (
     <div class="center content-container d-home w5">
-      <section class="w5-intro">
+      <section class="w5-intro" id="top">
         <h1 class="w5-line">{tt.heroTitle}</h1>
       </section>
 
       {feature && (
         <a
+          id="latest"
           class={`w5-feature${feature.cover ? "" : " is-blank"}`}
           href={feature.href}
           {...(feature.external
@@ -106,7 +118,7 @@ export function Landing({
 
       <section class="w5-genres">
         {genres.map((g) => (
-          <div class="w5-genre">
+          <div class="w5-genre" id={`genre-${g.id}`}>
             <div class="w5-genre-head">
               <h2>{g.title}</h2>
               <a href={g.href}>
@@ -152,15 +164,18 @@ export function Landing({
       <MateriaPrima lang={lang} />
       <TlacuiloqueBlock lang={lang} />
 
-      {Graph && lang === "en" && (
+      {showMap && Graph && (
         <>
-          <h2 class="d-section-title">{tt.map}</h2>
+          <h2 class="d-section-title" id="map">
+            {tt.map}
+          </h2>
           <p class="d-section-note">{tt.mapNote}</p>
           <div class="d-graph">
             <Graph {...componentData} />
           </div>
         </>
       )}
+      <MarginIndex stops={stops} lang={lang} />
       <p class="d-signoff">
         {LOGO ? (
           <img src={LOGO} alt={SITE.name} />

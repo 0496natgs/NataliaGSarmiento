@@ -55,7 +55,7 @@ export function TlacuiloqueBlock({ lang }: { lang: Lang }) {
   const site = TLACUILOQUE_URL.replace(/\/+$/, "")
   const out = { target: "_blank", rel: "noopener noreferrer", "data-router-ignore": true }
   return (
-    <section class="tl-block" aria-labelledby="tl-block-title">
+    <section class="tl-block" id="tlacuiloque" aria-labelledby="tl-block-title">
       <script dangerouslySetInnerHTML={{ __html: PAUSE_JS }} />
       <div class="tl-text">
         <p class="tl-kicker">{tt.kicker}</p>
