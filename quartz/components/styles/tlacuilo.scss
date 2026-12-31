@@ -609,7 +609,7 @@
 
 // ── The block's own layout, in this site's type ─────────────────────────────────────────────
 .tl-block {
-  --lado: clamp(17rem, 34vw, 30rem);
+  --lado: clamp(14rem, 26vw, 23rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--lado);
   gap: 2rem clamp(2rem, 5vw, 4.5rem);

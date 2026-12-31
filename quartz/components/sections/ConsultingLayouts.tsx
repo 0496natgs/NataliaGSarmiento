@@ -7,6 +7,7 @@ import { Crumbs } from "./Crumbs"
 import { GoArrow } from "./GoArrow"
 import { PhotoCredit } from "./PhotoCredit"
 import { LetsTalk } from "./LetsTalk"
+import { MarginIndex, Stop } from "./MarginIndex"
 import { ServicesBand, servicesData, solutionHref } from "./ServicesPage"
 
 /**
@@ -53,7 +54,7 @@ export function ConsultingProfile({
 
   return (
     <div class="center cp cpk">
-      <section class="cpk-hero">
+      <section class="cpk-hero" id="profile">
         {hero && <img class="cpk-hero-img" src={hero} alt="" />}
         <div class="cpk-hero-inner">
           <p class="cpk-tag">{tt.consultingTag}</p>
@@ -94,7 +95,7 @@ export function ConsultingProfile({
         </section>
       )}
 
-      <section class="cpk-about">
+      <section class="cpk-about" id="about">
         {fm.tagline !== undefined && <p class="cpk-statement">{str(fm.tagline)}</p>}
         <div class="cpk-about-text">
           <Content {...componentData} />
@@ -106,7 +107,7 @@ export function ConsultingProfile({
       )}
 
       {practices.length > 0 && (
-        <section class="cpk-practices">
+        <section class="cpk-practices" id="practices">
           {practices.map((p) => (
             <div class="cpk-practice">
               <h2>{p.title}</h2>
@@ -121,7 +122,7 @@ export function ConsultingProfile({
       )}
 
       {roles.length > 0 && (
-        <section class="cpk-exp">
+        <section class="cpk-exp" id="experience">
           <h2>{tt.viewExperience}</h2>
           <div class="cpk-exp-list">
             {roles.slice(0, 5).map((r) => (
@@ -141,7 +142,7 @@ export function ConsultingProfile({
       )}
 
       {insights.length > 0 && (
-        <section class="cpk-insights">
+        <section class="cpk-insights" id="insights">
           <div class="cpk-head">
             <h2>{tt.latestInsights}</h2>
             <a href={urlFor("consulting/insights", lang)}>{tt.allInsights} →</a>
@@ -155,6 +156,21 @@ export function ConsultingProfile({
       )}
 
       <LetsTalk lang={lang} tone="lime" photo={str(fm.talk_photo) || undefined} />
+      <MarginIndex
+        consulting
+        lang={lang}
+        stops={
+          [
+            ["profile", lang === "es" ? "Perfil" : "Profile"],
+            ["about", lang === "es" ? "Sobre mí" : "About"],
+            services ? ["services", lang === "es" ? "Servicios" : "Services"] : null,
+            practices.length > 0 ? ["practices", lang === "es" ? "Prácticas" : "Practices"] : null,
+            roles.length > 0 ? ["experience", lang === "es" ? "Experiencia" : "Experience"] : null,
+            insights.length > 0 ? ["insights", lang === "es" ? "Ideas" : "Insights"] : null,
+            ["talk", lang === "es" ? "Hablemos" : "Let's talk"],
+          ].filter(Boolean) as Stop[]
+        }
+      />
       {footer.map((F) => (
         <F {...componentData} />
       ))}

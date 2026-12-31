@@ -159,9 +159,14 @@ Essays are switched off until the first one is out on Substack with the relaunch
 
 The Materia Prima band (its logo and its four sections, whose drawings move on their own) is set in `MATERIA_PRIMA` in `quartz/components/sections/sectionsConfig.ts`: names, colours and the short text of each section. The drawings are in `quartz/static/materia-prima/`.
 
-### The side menu on the home page
+### The side menu
 
-On wide screens the home page has a side menu at the right edge: a short line and a number for each part (Latest, each genre, Materia Prima, Tlacuiloque, Map). The part you are reading gets the longest line and the green dot. It builds itself from the parts on the page, so a new genre row shows up in it without doing anything. The code is in `quartz/components/sections/MarginIndex.tsx`.
+Three pages have a side menu: the writing home, About and the consulting home. Each part of the page gets a short line and a number; the part you are reading gets the longest line and the green dot. It is there as soon as the page loads, on wide screens only.
+
+- **Writing home and consulting home:** at the right edge of the window. On the writing home it builds itself from the parts on the page, so a new genre row shows up in it without doing anything.
+- **About:** in the right column, under the graph. It is made from the page's headings (the lines that start with `##` in `content/about.md`), so a new heading adds a line to the menu.
+
+The code is in `quartz/components/sections/MarginIndex.tsx`.
 
 ## Adding visual notes
 

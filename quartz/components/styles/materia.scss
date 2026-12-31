@@ -114,38 +114,12 @@
 }
 
 // ── The sections ────────────────────────────────────────────────────────────────────────────
-.mp-sections-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin: 0 0 0.6rem;
-}
-
 .mp-sections-title {
-  margin: 0;
+  margin: 0 0 0.6rem;
   font-family: var(--ui-font);
   font-size: 13px;
   font-weight: 400;
   color: var(--mp-gray);
-}
-
-.mp .mp-pause {
-  padding: 0.2rem 0;
-  border: 0;
-  background: none;
-  font-family: var(--ui-font);
-  font-size: 12px;
-  color: var(--mp-gray);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  &:hover {
-    color: var(--mp-oxide);
-  }
-  &[aria-pressed="true"] {
-    color: var(--mp-ink);
-  }
 }
 
 .mp-sections {
@@ -200,8 +174,7 @@
 
 // ── Movement ────────────────────────────────────────────────────────────────────────────────
 // `mp-wait` is set by the band's script before it comes into view, `is-in` when it does. Without
-// the script, or with "reduce motion", nothing waits and nothing moves. The drawings of the
-// sections move on their own, each in its own way, until "Pause" (`is-still`).
+// the script, or with "reduce motion", nothing waits and nothing moves.
 @media (prefers-reduced-motion: no-preference) {
   .mp.mp-wait {
     .mp-rock {
@@ -227,43 +200,11 @@
     }
   }
 
-  // Each drawing has its own movement: Sedimento rocks like a stone settling, Pliegues breathes,
-  // the door of Cuartos Propios opens a little, The Other Tongue floats.
-  .mp-tile img {
-    animation: 5s ease-in-out infinite both;
-  }
-  .mp-sedimento img {
-    animation-name: mp-rock-sway;
-    transform-origin: 50% 80%;
-  }
-  .mp-pliegues img {
-    animation-name: mp-breath;
-    animation-duration: 4.2s;
-    transform-origin: 50% 100%;
-  }
-  .mp-cuartos-propios img {
-    animation-name: mp-door;
-    animation-duration: 6s;
-    transform-origin: 0% 50%;
-  }
-  .mp-the-other-tongue img {
-    animation-name: mp-float;
-    animation-duration: 4.6s;
-  }
-  .mp li:nth-child(1) img {
-    animation-delay: -0.4s;
-  }
-  .mp li:nth-child(2) img {
-    animation-delay: -1.7s;
-  }
-  .mp li:nth-child(3) img {
-    animation-delay: -3.1s;
-  }
-  .mp li:nth-child(4) img {
-    animation-delay: -2.2s;
-  }
-  .mp.is-still .mp-tile img {
-    animation-play-state: paused;
+  // Under the pointer (or the keyboard) a drawing settles into its tile the way the stone does:
+  // it drops in tilted and comes to rest. Nothing moves on its own.
+  .mp-section:hover .mp-tile img,
+  .mp-section:focus-visible .mp-tile img {
+    animation: mp-land 0.75s var(--mp-curve) both;
   }
 
   @keyframes mp-settle {
@@ -294,40 +235,12 @@
       transform: none;
     }
   }
-  @keyframes mp-rock-sway {
-    0%,
-    100% {
-      transform: rotate(-5deg);
+  @keyframes mp-land {
+    from {
+      transform: translateY(-10px) rotate(-7deg) scale(0.92);
     }
-    50% {
-      transform: rotate(5deg) translateY(-2px);
-    }
-  }
-  @keyframes mp-breath {
-    0%,
-    100% {
-      transform: scale(1, 1);
-    }
-    45% {
-      transform: scale(1.04, 1.07);
-    }
-  }
-  @keyframes mp-door {
-    0%,
-    100% {
-      transform: scaleX(1);
-    }
-    50% {
-      transform: scaleX(0.84) skewY(-4deg);
-    }
-  }
-  @keyframes mp-float {
-    0%,
-    100% {
-      transform: translateY(3px) rotate(-2deg);
-    }
-    50% {
-      transform: translateY(-5px) rotate(2deg);
+    to {
+      transform: none;
     }
   }
 }
