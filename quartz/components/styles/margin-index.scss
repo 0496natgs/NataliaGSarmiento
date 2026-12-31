@@ -1,4 +1,5 @@
-// The home page's side menu (MarginIndex.tsx): a ruler at the right edge. Lines and numbers, no
+// The side menu (MarginIndex.tsx) of the writing home, About and the consulting home: a ruler at
+// the right edge. Lines and numbers, no
 // signs; Cormorant italic for the names, Jost for the numbers, the logo's green dot for "you are here".
 
 .mindex {
@@ -14,8 +15,12 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.9rem;
+    gap: 0.6rem;
   }
+  // A pale ground, so the lines read over photographs and coloured bands.
+  padding: 0.55rem 0.6rem 0.6rem 0.75rem;
+  background: color-mix(in srgb, var(--light) 86%, transparent);
+  backdrop-filter: blur(6px);
 
   ol {
     display: flex;
@@ -30,6 +35,7 @@
   }
 
   a {
+    position: relative;
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
@@ -75,7 +81,10 @@
     }
   }
 
+  // The names sit outside the menu's ground, to its left, so the ground stays a narrow strip.
   .mi-name {
+    position: absolute;
+    right: calc(100% + 0.75rem);
     padding: 0.05rem 0.4rem 0.15rem;
     background: var(--light);
     font-family: "Cormorant Garamond", serif;
@@ -154,7 +163,7 @@
   }
 }
 
-// With the script, it waits until you have scrolled past the opening line, and leaves for the footer.
+// With the script, it steps aside for the footer.
 .mindex.is-ready {
   transition:
     opacity 0.3s,
@@ -165,8 +174,73 @@
   }
 }
 
+// The consulting site: its own fonts (Spectral for the names, Hanken Grotesk for the numbers).
+.mindex.is-consulting {
+  .mi-num,
+  .mi-top {
+    font-family: var(--ui-font);
+  }
+  .mi-name {
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: 16px;
+  }
+}
+
+// In a page's right column (About): it sits under the graph and scrolls with the page, with every
+// name showing, read left to right.
+.mindex.is-inline {
+  @media (min-width: 1200px) and (min-height: 600px) {
+    display: block;
+  }
+  position: sticky;
+  top: 6rem;
+  right: auto;
+  transform: none;
+  margin-top: 1.5rem;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  ol {
+    align-items: stretch;
+  }
+  a {
+    flex-direction: row;
+  }
+  .mi-num {
+    text-align: left;
+  }
+  .mi-name {
+    position: static;
+    padding: 0;
+    background: none;
+    opacity: 1;
+    transform: none;
+    color: var(--gray);
+  }
+  a[aria-current] .mi-name {
+    color: var(--dark);
+  }
+  .mi-tick::after {
+    left: auto;
+    right: -3px;
+  }
+  .mi-top {
+    display: inline-block;
+    margin-top: 0.6rem;
+  }
+}
+.mindex.is-inline.is-ready:not(.is-shown) {
+  opacity: 1;
+  visibility: visible;
+}
+
 // Sections reached from the menu stop below the fixed header.
-.w5 [id] {
+.w5 [id],
+.cpk [id],
+.cpk-svc[id],
+.talk[id],
+h2[id] {
   scroll-margin-top: 5.5rem;
 }
 

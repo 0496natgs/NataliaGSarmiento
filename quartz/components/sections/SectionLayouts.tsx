@@ -6,6 +6,7 @@ import { SectionIndex } from "./SectionIndex"
 import { formatPieceDate, getPieces, isPageSection, isSandbox, isSectionIndex } from "./pieces"
 import { SITE, sectionOfSlug, textOf } from "./sectionsConfig"
 import { AboutFacts } from "./AboutFacts"
+import { MarginIndex, Stop } from "./MarginIndex"
 import { ProjectGallery } from "./ProjectGallery"
 import { ConsultingPage, ConsultingProfile } from "./ConsultingLayouts"
 import { ConsultingServices } from "./ServicesPage"
@@ -154,13 +155,26 @@ export function renderSection(props: PageFrameProps) {
 
   if (isPageSection(slug)) {
     const byName = (name: string) => left.find((c) => c.name === name)
+    // About has the side menu (MarginIndex.tsx), built from its headings, in its right column
+    // under the graph, in place of the theme's table of contents.
+    const sideMenu = section.slug === "about"
     const toc = byName("DesktopOnly")
     const graph = showGraph ? props.right.find((c) => c.name === "Graph") : undefined
     const sidebar = [byName("PageTitle"), byName("Flex")].filter(Boolean) as QuartzComponent[]
+    const headings = (componentData.fileData.toc ?? []) as {
+      depth: number
+      text: string
+      slug: string
+    }[]
+    const top = Math.min(...headings.map((h) => h.depth))
+    const stops: Stop[] = headings.filter((h) => h.depth === top).map((h) => [h.slug, h.text])
     return DefaultFrame.render({
       ...props,
       left: [...sidebar, AboutFacts],
-      right: [graph, toc].filter(Boolean) as QuartzComponent[],
+      right: (sideMenu
+        ? [graph, () => <MarginIndex inline stops={stops} lang={langOf(slug)} />]
+        : [graph, toc]
+      ).filter(Boolean) as QuartzComponent[],
       beforeBody: [
         () => (
           <div class="s-piece-header">
@@ -169,7 +183,6 @@ export function renderSection(props: PageFrameProps) {
           </div>
         ),
       ],
-      afterBody: props.afterBody,
     })
   }
 

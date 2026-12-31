@@ -115,9 +115,11 @@ export function SectionNav({ fileData, allFiles }: QuartzComponentProps) {
   const current = sectionOfSlug(fileData.slug)
   const other: Lang = lang === "es" ? "en" : "es"
   // Sections that are still empty (e.g. Insights) stay out of the menu until they have a piece.
+  // The consulting home (Profile) is reached from the "Home" tab, so it is not listed twice.
   const links = SECTIONS.filter(
     (s) =>
       s.space === space &&
+      s.slug !== "consulting" &&
       s.inNav !== false &&
       (!s.hideWhenEmpty || getPieces(allFiles, s.slug, lang).length > 0),
   )
@@ -141,6 +143,13 @@ export function SectionNav({ fileData, allFiles }: QuartzComponentProps) {
         <span class="nav-burger-close">{tt.close}</span>
       </label>
       <nav class="nav-menu" aria-label={tt.sections}>
+        {/* Home: the writing home on the personal site, the profile on the consulting site. */}
+        <a
+          class={`nav-link${baseSlug(fileData.slug) === (space === "consulting" ? "consulting" : "index") ? " active" : ""}`}
+          href={home}
+        >
+          <Roll text={lang === "es" ? "Inicio" : "Home"} />
+        </a>
         {links.map((s) => (
           <a
             class={`nav-link${current?.slug === s.slug ? " active" : ""}`}
