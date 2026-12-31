@@ -8,6 +8,8 @@ import { Icono, NombreIcono } from "./Icono"
  * the collective and its scribe (the figure of its logo), who builds himself piece by piece and then
  * paints glyphs without stopping, with twelve moving signs around him. Both come from tlacuiloque.com.
  * The pause button stops every movement; "reduce motion" in the visitor's settings never starts it.
+ * Its two buttons are small pills with a sign each (the brush, the letter) whose lines draw themselves
+ * again under the pointer, as on tlacuiloque.com.
  */
 
 type Tile = [NombreIcono, "terracota" | "ocre" | "jade" | "tinta"]
@@ -65,12 +67,12 @@ export function TlacuiloqueBlock({ lang }: { lang: Lang }) {
         <p class="tl-lead">{tt.lead}</p>
         <p class="tl-actions">
           <a class="tl-btn" href={`${site}/`} {...out}>
+            <Icono n="registrar" />
             {tt.visit}
-            <span class="ext" aria-hidden="true" />
           </a>
           <a class="tl-btn is-line" href={`${site}/contacto?para=evento`} {...out}>
+            <Icono n="carta" />
             {tt.event}
-            <span class="ext" aria-hidden="true" />
           </a>
         </p>
       </div>

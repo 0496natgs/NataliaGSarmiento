@@ -8,22 +8,22 @@ import tezontle from "./tezontle.json"
  *
  * Movement (styles in quartz/components/styles/materia.scss), only when the visitor allows it: when
  * the band first comes into view the stone settles and its pores open one by one, like gas leaving
- * lava as it cools. A section's drawing moves only under the pointer (or the keyboard): it settles
- * into its tile the way the stone does.
+ * lava as it cools. A section lifts a little only under the pointer (or the keyboard), and a thin
+ * Óxido line draws under its name.
  */
 
 const TEXT = {
   en: {
     kicker: "My newsletter on Substack",
-    subscribe: "Subscribe",
-    read: "Read on Substack",
+    subscribe: "Subscribe on Substack",
+    read: "Read Materia Prima",
     sections: "Its sections",
     logo: "Materia Prima: a black volcanic stone full of pores",
   },
   es: {
     kicker: "Mi boletín en Substack",
-    subscribe: "Suscríbete",
-    read: "Leer en Substack",
+    subscribe: "Suscríbete en Substack",
+    read: "Leer Materia Prima",
     sections: "Sus secciones",
     logo: "Materia Prima: una piedra volcánica negra llena de poros",
   },
@@ -32,6 +32,23 @@ const TEXT = {
 // Starts the movement when the block comes into view, once per page. The site changes pages without
 // reloading, so it listens for "nav" (each new page) as well as running now.
 const ARRIVE_JS = `(function(){if(window.__mpArrive)return window.__mpArrive();var still=matchMedia("(prefers-reduced-motion: reduce)");function arm(){if(still.matches||!window.IntersectionObserver)return;document.querySelectorAll(".mp:not(.is-in):not(.mp-wait)").forEach(function(el){el.classList.add("mp-wait");var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.disconnect();el.classList.remove("mp-wait");el.classList.add("is-in")})},{rootMargin:"0px 0px -25% 0px"});o.observe(el)})}window.__mpArrive=arm;document.addEventListener("nav",arm);arm()})()`
+
+// Substack's mark, in its own orange: its top bar, middle bar and ribbon, so the ribbon can drop a
+// little on hover.
+const SubstackMark = () => (
+  <svg class="mp-ss" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M22.54 0H1.46v2.84h21.08z" />
+    <path d="M22.54 8.24H1.46V5.41h21.08z" />
+    <path class="mp-ss-flag" d="M1.46 10.81V24L12 18.11 22.54 24V10.81z" />
+  </svg>
+)
+
+// A small arrow for "leaves this site".
+const Out = () => (
+  <svg class="mp-out" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M3 9L9 3M4 3h5v5" />
+  </svg>
+)
 
 const out = { target: "_blank", rel: "noopener noreferrer", "data-router-ignore": true }
 
@@ -67,12 +84,12 @@ export function MateriaPrima({ lang }: { lang: Lang }) {
           {lang === "en" && <p class="mp-gloss">{mp.tagline_en}</p>}
           <p class="mp-actions">
             <a class="mp-btn" href={`${base}/subscribe`} {...out}>
+              <SubstackMark />
               {tt.subscribe}
-              <span class="ext" aria-hidden="true" />
             </a>
             <a class="mp-btn is-line" href={`${base}/`} {...out}>
               {tt.read}
-              <span class="ext" aria-hidden="true" />
+              <Out />
             </a>
           </p>
         </div>

@@ -17,10 +17,11 @@
     align-items: flex-end;
     gap: 0.6rem;
   }
-  // A pale ground, so the lines read over photographs and coloured bands.
-  padding: 0.55rem 0.6rem 0.6rem 0.75rem;
-  background: color-mix(in srgb, var(--light) 86%, transparent);
-  backdrop-filter: blur(6px);
+  // No ground of its own: each line takes the colour that contrasts with what is behind it
+  // ("on-dark", set by the script), and the names carry a soft halo of the opposite colour.
+  --mi-ink: var(--dark);
+  --mi-soft: var(--gray);
+  --mi-halo: var(--light);
 
   ol {
     display: flex;
@@ -42,7 +43,7 @@
     gap: 0.55rem;
     padding: 0.32rem 0;
     background: none;
-    color: var(--dark);
+    color: var(--mi-ink);
     text-decoration: none;
   }
 
@@ -54,7 +55,7 @@
     letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
     text-align: right;
-    color: var(--gray);
+    color: var(--mi-soft);
     transition: color 0.2s;
   }
 
@@ -62,11 +63,12 @@
     position: relative;
     width: 0.9rem;
     height: 1px;
-    background: var(--dark);
+    background: var(--mi-ink);
     opacity: 0.4;
     transition:
       width 0.4s var(--mi-curve),
-      opacity 0.2s;
+      opacity 0.2s,
+      background-color 0.2s;
     &::after {
       content: "";
       position: absolute;
@@ -81,12 +83,13 @@
     }
   }
 
-  // The names sit outside the menu's ground, to its left, so the ground stays a narrow strip.
   .mi-name {
     position: absolute;
     right: calc(100% + 0.75rem);
-    padding: 0.05rem 0.4rem 0.15rem;
-    background: var(--light);
+    color: var(--mi-ink);
+    text-shadow:
+      0 0 1px var(--mi-halo),
+      0 0 4px var(--mi-halo);
     font-family: "Cormorant Garamond", serif;
     font-style: italic;
     font-size: 18px;
@@ -100,30 +103,61 @@
       transform 0.3s var(--mi-curve);
   }
 
+  // Over a dark colour or a photograph: light lines, numbers and names, with a dark halo.
+  a.on-dark {
+    --mi-ink: #fff;
+    --mi-soft: rgba(255, 255, 255, 0.8);
+    --mi-halo: rgba(0, 0, 0, 0.55);
+  }
+  a {
+    transition: color 0.25s;
+  }
+  // A name sits further left than its line, so it has its own contrast colour.
+  .mi-name.on-dark {
+    --mi-ink: #fff;
+    --mi-soft: rgba(255, 255, 255, 0.85);
+    --mi-halo: rgba(0, 0, 0, 0.45);
+  }
+  .mi-name.on-light {
+    --mi-ink: var(--dark);
+    --mi-soft: var(--gray);
+    --mi-halo: var(--light);
+  }
+  .mi-num,
+  .mi-top {
+    text-shadow: 0 0 4px var(--mi-halo);
+  }
+  .mi-tick {
+    box-shadow: 0 0 3px var(--mi-halo);
+  }
+
   // Pointer or keyboard on the menu: every name shows, faintly; the one under the pointer fully.
   &:hover .mi-name,
   &:focus-within .mi-name {
     opacity: 1;
-    color: var(--gray);
+    color: var(--mi-soft);
     transform: none;
   }
+  // Under the pointer the line turns the logo's green.
   a:hover,
   a:focus-visible {
     .mi-tick {
       width: 1.7rem;
-      opacity: 0.85;
+      height: 2px;
+      opacity: 1;
+      background: #c1e401;
     }
     .mi-num {
-      color: var(--dark);
+      color: var(--mi-ink);
     }
     .mi-name {
-      color: var(--dark);
+      color: var(--mi-ink);
     }
   }
   a:focus-visible {
     outline: none;
     .mi-name {
-      outline: 2px solid var(--dark);
+      outline: 2px solid var(--mi-ink);
       outline-offset: 1px;
     }
   }
@@ -139,7 +173,7 @@
       }
     }
     .mi-num {
-      color: var(--dark);
+      color: var(--mi-ink);
     }
   }
   // With room in the margin, the name of where you are stays beside its line.
@@ -155,10 +189,10 @@
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.06em;
-    color: var(--gray);
+    color: var(--mi-soft);
     &:hover,
     &:focus-visible {
-      color: var(--dark);
+      color: var(--mi-ink);
     }
   }
 }

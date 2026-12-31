@@ -87,17 +87,22 @@
   margin: 0.8rem 0 0;
 }
 
+// Small pills: Subscribe in ink with Substack's orange mark, Read in outline with an arrow.
 .mp .mp-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  min-height: 40px;
-  padding: 0.35em 1em;
+  gap: 0.45em;
+  height: 34px;
+  padding: 0 0.95em;
   border: 1.5px solid var(--mp-ink);
+  border-radius: 999px;
   background: var(--mp-ink);
   color: var(--mp-paper);
-  font-family: var(--ui-font);
-  font-size: 14px;
+  font-family: "Jost", var(--ui-font), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
   transition:
     background-color 0.2s,
     border-color 0.2s,
@@ -106,10 +111,45 @@
     background: transparent;
     color: var(--mp-ink);
   }
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background: var(--mp-oxide);
     border-color: var(--mp-oxide);
     color: var(--mp-paper);
+  }
+  &.is-line:hover,
+  &.is-line:focus-visible {
+    background: var(--mp-ink);
+    border-color: var(--mp-ink);
+  }
+  .mp-ss {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    fill: #ff6719;
+    overflow: visible;
+  }
+  .mp-ss-flag,
+  .mp-out {
+    transition: transform 0.35s var(--mp-curve);
+  }
+  .mp-out {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &:hover .mp-ss-flag,
+  &:focus-visible .mp-ss-flag {
+    transform: translateY(2.5px);
+  }
+  &:hover .mp-out,
+  &:focus-visible .mp-out {
+    transform: translate(2px, -2px);
   }
 }
 
@@ -157,18 +197,18 @@
   font-style: italic;
   font-size: 1rem;
   line-height: 1.15;
-  // The one red line: Óxido, drawn under the name on hover.
+  // The one red line: a thin Óxido line, drawn under the name on hover.
   background-image: linear-gradient(var(--mp-oxide), var(--mp-oxide));
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 0% 2px;
+  background-size: 0% 1px;
   transition: background-size 0.45s var(--mp-curve);
 }
 
 .mp-section:hover,
 .mp-section:focus-visible {
   .mp-section-name {
-    background-size: 100% 2px;
+    background-size: 100% 1px;
   }
 }
 
@@ -200,11 +240,17 @@
     }
   }
 
-  // Under the pointer (or the keyboard) a drawing settles into its tile the way the stone does:
-  // it drops in tilted and comes to rest. Nothing moves on its own.
-  .mp-section:hover .mp-tile img,
-  .mp-section:focus-visible .mp-tile img {
-    animation: mp-land 0.75s var(--mp-curve) both;
+  // Under the pointer (or the keyboard) a tile rises a little with a soft shadow, like a stone
+  // picked up off a table. Nothing moves on its own.
+  .mp-tile {
+    transition:
+      transform 0.45s var(--mp-curve),
+      box-shadow 0.45s var(--mp-curve);
+  }
+  .mp-section:hover .mp-tile,
+  .mp-section:focus-visible .mp-tile {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 18px -12px rgba(27, 26, 24, 0.55);
   }
 
   @keyframes mp-settle {
@@ -235,14 +281,6 @@
       transform: none;
     }
   }
-  @keyframes mp-land {
-    from {
-      transform: translateY(-10px) rotate(-7deg) scale(0.92);
-    }
-    to {
-      transform: none;
-    }
-  }
 }
 
 @media all and (max-width: 1000px) {
@@ -264,5 +302,12 @@
   }
   .mp-section-name {
     font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp .mp-btn .mp-ss-flag,
+  .mp .mp-btn .mp-out {
+    transition: none;
   }
 }
