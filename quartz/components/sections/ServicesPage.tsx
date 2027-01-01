@@ -3,6 +3,7 @@ import { Lang, langOf, t, urlFor } from "./i18n"
 import { PhotoCredit } from "./PhotoCredit"
 import { LetsTalk } from "./LetsTalk"
 import { GoArrow } from "./GoArrow"
+import { MarginIndex, Stop } from "./MarginIndex"
 
 /**
  * The Services page (content/consulting/services.md) and the pieces of it that other pages reuse:
@@ -304,6 +305,17 @@ export function ConsultingServices({
   const steps = d.steps.slice(0, 4)
   const org = d.organizations
   const w = d.wicked
+  const es = lang === "es"
+  // The side menu: short names for the page's sections, in their order.
+  const stops: Stop[] = [
+    ["how", tt.howIWork],
+    ...(org
+      ? ([["organizations-section", es ? "Organizaciones" : "Organizations"]] as Stop[])
+      : []),
+    ...(w ? ([["wicked", w.title]] as Stop[]) : []),
+    ...(d.solutions.length > 0 ? ([["solutions", es ? "Soluciones" : "Solutions"]] as Stop[]) : []),
+    ["talk", es ? "Hablemos" : "Let's talk"],
+  ]
   return (
     <div class="center cp cpk svc">
       <div class="svc-proc">
@@ -390,7 +402,7 @@ export function ConsultingServices({
       )}
 
       {w && (
-        <section class="svc-wicked">
+        <section class="svc-wicked" id="wicked">
           <div class="svc-wicked-head">
             <div>
               <h2>{w.title}</h2>
@@ -434,7 +446,7 @@ export function ConsultingServices({
       )}
 
       {d.solutions.length > 0 && (
-        <section class="svc-sols">
+        <section class="svc-sols" id="solutions">
           {d.solutions_title && <h2>{d.solutions_title}</h2>}
           <ul class="svc-sol-list">
             {d.solutions.map((s) => (
@@ -451,6 +463,7 @@ export function ConsultingServices({
       )}
 
       <LetsTalk lang={lang} tone="ink" photo={fm.talk_photo ? String(fm.talk_photo) : undefined} />
+      <MarginIndex consulting lang={lang} stops={stops} />
       {footer.map((F) => (
         <F {...componentData} />
       ))}

@@ -4,7 +4,7 @@ import { SITE, spaceOfSlug } from "./sectionsConfig"
 import { Lang, langOf, t, urlFor } from "./i18n"
 import { ListRow } from "./ListRow"
 import { Crumbs } from "./Crumbs"
-import { GoArrow } from "./GoArrow"
+import { GoArrow, OutArrow } from "./GoArrow"
 import { PhotoCredit } from "./PhotoCredit"
 import { LetsTalk } from "./LetsTalk"
 import { MarginIndex, Stop } from "./MarginIndex"
@@ -293,7 +293,9 @@ function Timeline({
                         {r.case.title}
                         <GoArrow external />
                       </span>
-                      <span class="tl-project-meta">{tt.theCase} ↗</span>
+                      <span class="tl-project-meta">
+                        {tt.theCase} <OutArrow />
+                      </span>
                     </a>
                   </li>
                 </ul>
@@ -332,6 +334,7 @@ export function ConsultingPage({
         <h1 class="s-index-title">{componentData.fileData.frontmatter?.title}</h1>
         {Array.isArray(fm?.timeline) ? (
           <div class="cp-page-body is-timeline">
+            <div id="roles" />
             <Timeline
               roles={fm.timeline as Role[]}
               current={es ? "Actual" : "Current"}
@@ -342,7 +345,9 @@ export function ConsultingPage({
             />
             {Array.isArray(fm.education) && (
               <>
-                <h2 class="tl-head">{es ? "Formación" : "Education"}</h2>
+                <h2 class="tl-head" id="education">
+                  {es ? "Formación" : "Education"}
+                </h2>
                 <Timeline
                   roles={fm.education as Role[]}
                   current=""
@@ -354,7 +359,9 @@ export function ConsultingPage({
             )}
             {fm.languages && (
               <>
-                <h2 class="tl-head">{es ? "Idiomas" : "Languages"}</h2>
+                <h2 class="tl-head" id="languages">
+                  {es ? "Idiomas" : "Languages"}
+                </h2>
                 <p class="tl-sum">{String(fm.languages)}</p>
               </>
             )}
@@ -376,6 +383,21 @@ export function ConsultingPage({
           lang={lang}
           tone="lime"
           photo={fm?.talk_photo ? String(fm.talk_photo) : undefined}
+        />
+      )}
+      {/* The side menu of Experience: roles, education, languages and Let's talk. */}
+      {talk && Array.isArray(fm?.timeline) && (
+        <MarginIndex
+          consulting
+          lang={lang}
+          stops={[
+            ["roles", es ? "Experiencia" : "Experience"] as Stop,
+            ...(Array.isArray(fm?.education)
+              ? [["education", es ? "Formación" : "Education"] as Stop]
+              : []),
+            ...(fm?.languages ? [["languages", es ? "Idiomas" : "Languages"] as Stop] : []),
+            ["talk", es ? "Hablemos" : "Let's talk"] as Stop,
+          ]}
         />
       )}
     </>

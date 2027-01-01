@@ -161,10 +161,13 @@ The Materia Prima band (its logo and its four sections, whose drawings move on t
 
 ### The side menu
 
-Three pages have a side menu: the writing home, About and the consulting home. Each part of the page gets a short line and a number; the part you are reading gets the longest line and the green dot. It is there as soon as the page loads, on wide screens only.
+Five pages have a side menu: the writing home, About, and the consulting home, Services and Experience. Each part of the page gets a number; the part you are reading is marked with the green dot. It is there as soon as the page loads.
 
-- **Writing home and consulting home:** at the right edge of the window. On the writing home it builds itself from the parts on the page, so a new genre row shows up in it without doing anything.
-- **About:** in the right column, under the graph. It is made from the page's headings (the lines that start with `##` in `content/about.md`), so a new heading adds a line to the menu.
+- **On wide screens** it is a ruler at the right edge of the window (on About, in the right column under the graph). It shows from 1201px wide on the writing site and from 1360px on the consulting pages, which are wider.
+- **On tablets, phones and short windows** it is a small dark pill at the bottom of the screen with the name of the part you are in. A tap opens the list.
+- **Writing home:** it builds itself from the parts on the page, so a new genre row shows up in it without doing anything.
+- **About:** it is made from the page's headings (the lines that start with `##` in `content/about.md`), so a new heading adds a line to the menu.
+- **Consulting home, Services and Experience:** the parts are set in their layouts. A part that a page does not have is left out.
 
 The code is in `quartz/components/sections/MarginIndex.tsx`.
 
