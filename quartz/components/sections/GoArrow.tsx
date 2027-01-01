@@ -17,3 +17,15 @@ export function GoArrow({ external = false }: { external?: boolean }) {
     </span>
   )
 }
+
+/**
+ * A plain diagonal arrow for links that open another site, drawn so it never turns into an emoji
+ * (the ↗ character does on iPhones). It takes the size and colour of the text around it.
+ */
+export function OutArrow() {
+  return (
+    <svg class="out-arrow" viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M2.5 7.5l5-5M3.5 2.5h4v4" />
+    </svg>
+  )
+}

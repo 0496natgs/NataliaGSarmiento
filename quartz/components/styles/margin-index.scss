@@ -1,6 +1,9 @@
-// The side menu (MarginIndex.tsx) of the writing home, About and the consulting home: a ruler at
-// the right edge. Lines and numbers, no
+// The side menu (MarginIndex.tsx) of the writing home, About and the consulting pages: a ruler at
+// the right edge of wide screens, and a pill at the bottom of narrow ones. Lines and numbers, no
 // signs; Cormorant italic for the names, Jost for the numbers, the logo's green dot for "you are here".
+//
+// The ruler shows only where the margin has room for it: from 1201px wide on the writing site (the
+// consulting pages are wider, so from 1360px there) and 600px tall. Everywhere else, the pill.
 
 .mindex {
   --mi-curve: cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -11,11 +14,16 @@
   top: 50%;
   transform: translateY(-50%);
 
-  @media (min-width: 1200px) and (min-height: 600px) {
+  @media (min-width: 1201px) and (min-height: 600px) {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0.6rem;
+  }
+  &.is-consulting {
+    @media (max-width: 1359px) {
+      display: none;
+    }
   }
   // No ground of its own: each line takes the colour that contrasts with what is behind it
   // ("on-dark", set by the script), and the names carry a soft halo of the opposite colour.
@@ -185,6 +193,9 @@
   }
 
   .mi-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
     font-family: "Jost", var(--ui-font), sans-serif;
     font-size: 11px;
     font-weight: 500;
@@ -224,7 +235,7 @@
 // In a page's right column (About): it sits under the graph and scrolls with the page, with every
 // name showing, read left to right.
 .mindex.is-inline {
-  @media (min-width: 1200px) and (min-height: 600px) {
+  @media (min-width: 1201px) and (min-height: 600px) {
     display: block;
   }
   position: sticky;
@@ -260,7 +271,7 @@
     right: -3px;
   }
   .mi-top {
-    display: inline-block;
+    display: inline-flex;
     margin-top: 0.6rem;
   }
 }
@@ -269,8 +280,244 @@
   visibility: visible;
 }
 
+// The arrow of "Top".
+.mi-up {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// ── The pill, on narrow screens ─────────────────────────────────────────────────────────────
+// A dark pill at the bottom of the screen with the number and name of the section you are in; a
+// tap opens the list above it. Hidden wherever the ruler shows.
+.mi-pill {
+  --mi-curve: cubic-bezier(0.22, 0.8, 0.24, 1);
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+
+  @media (min-width: 801px) {
+    left: auto;
+    right: clamp(1rem, 2.5vw, 1.75rem);
+    transform: none;
+  }
+  @media (min-width: 1201px) and (min-height: 600px) {
+    display: none;
+  }
+  &.is-consulting {
+    @media (min-width: 1201px) and (max-width: 1359px) and (min-height: 600px) {
+      display: block;
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0 0.9rem 0 1rem;
+    border-radius: 999px;
+    background: var(--dark);
+    color: var(--light);
+    box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:focus-visible {
+      outline: 2px solid #c1e401;
+      outline-offset: 2px;
+    }
+  }
+  .mi-pill-num {
+    font-family: "Jost", var(--ui-font), sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: #c1e401;
+    &:empty {
+      display: none;
+    }
+  }
+  .mi-pill-name {
+    overflow: hidden;
+    max-width: 52vw;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .mi-pill-of {
+    font-family: "Jost", var(--ui-font), sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+  }
+  .mi-pill-chev {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--mi-curve);
+  }
+  &[open] .mi-pill-chev {
+    transform: rotate(180deg);
+  }
+
+  // The list, above the pill.
+  nav {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: max(100%, 15rem);
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    padding: 0.4rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 16px;
+    background: var(--light);
+    box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.35);
+
+    @media (min-width: 801px) {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border-radius: 10px;
+    color: var(--darkgray);
+    text-decoration: none;
+    background: none;
+    &:hover,
+    &:focus-visible {
+      background: var(--highlight, rgba(0, 0, 0, 0.05));
+      color: var(--dark);
+    }
+  }
+  .mi-num {
+    width: 1.5em;
+    font-family: "Jost", var(--ui-font), sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--gray);
+  }
+  .mi-name {
+    position: relative;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.15;
+  }
+  // You are here: the dark number and the logo's green dot after the name.
+  a[aria-current] {
+    color: var(--dark);
+    .mi-num {
+      color: var(--dark);
+    }
+    .mi-name::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -0.75rem;
+      width: 7px;
+      height: 7px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: #c1e401;
+    }
+  }
+  .mi-top {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 40px;
+    margin-top: 0.2rem;
+    padding: 0 0.75rem;
+    border-top: 1px solid var(--lightgray);
+    border-radius: 0;
+    font-family: "Jost", var(--ui-font), sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--gray);
+  }
+}
+
+// With the script, it steps aside for the footer.
+.mi-pill.is-ready {
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+  &:not(.is-shown) {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// The consulting site: its own fonts.
+.mi-pill.is-consulting {
+  .mi-pill-num,
+  .mi-pill-of,
+  .mi-num,
+  .mi-top {
+    font-family: var(--ui-font);
+  }
+  .mi-pill-name,
+  .mi-name {
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mi-pill[open] nav {
+    animation: mi-open 0.28s var(--mi-curve);
+  }
+  @keyframes mi-open {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+
 // Sections reached from the menu stop below the fixed header.
 .w5 [id],
+.cp-page [id],
 .cpk [id],
 .cpk-svc[id],
 .talk[id],
@@ -280,7 +527,9 @@ h2[id] {
 
 @media (prefers-reduced-motion: reduce) {
   .mindex,
-  .mindex * {
+  .mindex *,
+  .mi-pill,
+  .mi-pill * {
     transition: none !important;
   }
 }

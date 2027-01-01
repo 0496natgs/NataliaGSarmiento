@@ -16,6 +16,7 @@ import { FILTER_JS } from "./Filters"
 import { SHARE_JS } from "./ShareBar"
 import { SIDENOTES_JS } from "./Sidenotes"
 import { SVC_TARGET_JS } from "./ServicesPage"
+import { OutArrow } from "./GoArrow"
 
 // Scripts the pages rely on. They live in the menu, which is on every page, so they are loaded
 // once whichever page the visitor lands on and keep working when pages change without a reload.
@@ -53,13 +54,19 @@ function Wordmark() {
 }
 
 /** Text split into letters so each one can roll on hover (olhalazarieva.com). */
-function Roll({ text }: { text: string }) {
+function Roll({ text, out = false }: { text: string; out?: boolean }) {
   const letters = [...text]
   const row = (hidden: boolean) => (
     <span class={hidden ? "roll-clone" : "roll-original"} aria-hidden={hidden ? "true" : undefined}>
       {letters.map((ch, i) => (
         <span style={`--i:${i}`}>{ch === " " ? " " : ch}</span>
       ))}
+      {/* A drawn arrow for links to another site, rolling with the letters. */}
+      {out && (
+        <span class="nav-out" style={`--i:${letters.length}`}>
+          <OutArrow />
+        </span>
+      )}
     </span>
   )
   return (
@@ -145,7 +152,7 @@ export function SectionNav({ fileData, allFiles }: QuartzComponentProps) {
       <nav class="nav-menu" aria-label={tt.sections}>
         {/* Home: the writing home on the personal site, the profile on the consulting site. */}
         <a
-          class={`nav-link${baseSlug(fileData.slug) === (space === "consulting" ? "consulting" : "index") ? " active" : ""}`}
+          class={`nav-link${baseSlug(fileData.slug).replace(/\/index$/, "") === (space === "consulting" ? "consulting" : "index") ? " active" : ""}`}
           href={home}
         >
           <Roll text={lang === "es" ? "Inicio" : "Home"} />
@@ -167,7 +174,7 @@ export function SectionNav({ fileData, allFiles }: QuartzComponentProps) {
             rel="noopener noreferrer"
             data-router-ignore
           >
-            <Roll text="Tlacuiloque ↗" />
+            <Roll text="Tlacuiloque" out />
           </a>
         )}
         {/* The writing site links to the consulting site, as the consulting menu links back ("Writing →"). */}
